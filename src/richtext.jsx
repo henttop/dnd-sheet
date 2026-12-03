@@ -110,11 +110,19 @@ function Node({ n, ctx = {} }) {
       };
       // вне режима правки ресурс не открывается на настройки, но счётчик ± работает
       if (!ctx.editable) {
+        const showNotes = live ? !!live.showNotes : !!a.showNotes;
+        const noteText = String(live?.notes?.value ?? a.notes?.value ?? "").trim();
         return (
           <span className="res-chip res-chip_static" data-id={a.id}>
             <span className="res-chip__icon">📦</span>
             <span className="res-chip__name">{name}</span>
             <span className="res-chip__count">
+              {showNotes && noteText ? (
+                <span className="res-chip__note-wrap" onClick={e => e.stopPropagation()}>
+                  <span className="res-chip__note-ic" tabIndex={0} aria-label="Заметка ресурса">!</span>
+                  <span className="res-chip__note-tip" role="tooltip">{noteText}</span>
+                </span>
+              ) : null}
               <button type="button" className="res-chip__btn" data-type="decrement"
                 title="уменьшить" onClick={e => { e.stopPropagation(); step(-1); }}>−</button>
               <span className="res-chip__val">{val}</span>

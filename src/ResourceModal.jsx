@@ -7,10 +7,16 @@ import { FormulaInput } from "./FormulaSuggest.jsx";
 
 export default function ResourceModal({ resource, onChange, onDelete, onClose }) {
   const r = resource || {};
+  const evalFormula = (f) => evalStat(f, typeof window !== "undefined" ? window.__activeChar : null, 0);
   const [name, setName] = useState(r.name || "");
   const [current, setCurrent] = useState(r.current ?? 0);
-  const [max, setMax] = useState(r.max ?? 0);
   const [formula, setFormula] = useState(r.formula || "");
+  const [max, setMax] = useState(() => {
+    if (r.formula && String(r.formula).trim()) {
+      return evalFormula(r.formula).total;
+    }
+    return r.max ?? 0;
+  });
   const [shortRest, setShortRest] = useState(!!r.isShortRest);
   const [longRest, setLongRest] = useState(!!r.isLongRest);
   const [notes, setNotes] = useState(r.notes?.value || "");
@@ -65,19 +71,28 @@ export default function ResourceModal({ resource, onChange, onDelete, onClose })
             </label>
             <label className="pop-field">МАКСИМУМ
               <input className="f-input" value={max ?? ""} placeholder="0"
-                onChange={e => { const v = e.target.value; setMax(v); commit({ max: v }); }} />
+                onChange={e => { const v = e.target.value; setMax(v); commit({ max: v, formula: "" }); setFormula(""); }} />
             </label>
             <label className="pop-field res-formula" title="формула, например 10 или [PROF]*2">ƒ
               <FormulaInput
                 className="f-input"
                 value={formula}
                 placeholder="формула"
-                onChange={v => { setFormula(v); commit({ formula: v }); }}
+                onChange={v => {
+                  setFormula(v);
+                  if (v && String(v).trim()) {
+                    const fi = evalFormula(v);
+                    setMax(fi.total);
+                    commit({ formula: v, max: fi.total });
+                  } else {
+                    commit({ formula: v });
+                  }
+                }}
               />
             </label>
           </div>
           {formula ? (() => {
-            const fi = evalStat(formula, typeof window !== "undefined" ? window.__activeChar : null, 0);
+            const fi = evalFormula(formula);
             return fi.isFormula ? (
               <div className="f-hint" style={{ marginTop: 6, color: "var(--purple2)" }}>
                 ƒ {fi.raw} → <b>{fi.resolved}</b> = <b>{fi.total}</b>

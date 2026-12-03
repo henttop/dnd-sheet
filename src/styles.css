@@ -1274,6 +1274,25 @@ select optgroup {
 .res-chip__gear:hover{opacity:1;background:var(--theme-soft-bg2);color:#fff}
 .res-chip .ed-sp-unwrap{font-size:13px;padding:1px 4px;color:var(--red);opacity:.8}
 .res-chip .ed-sp-unwrap:hover{opacity:1;background:rgba(250,82,82,.15);color:var(--red)}
+.res-chip__note-wrap{position:relative;display:inline-flex;align-items:center;margin-right:4px}
+.res-chip__note-ic{width:18px;height:18px;border-radius:50%;border:1px solid var(--theme-soft-border2);
+  background:var(--theme-soft-bg);color:var(--purple2);font-size:11px;font-weight:900;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;cursor:help;user-select:none;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.res-chip__note-wrap:hover .res-chip__note-ic,
+.res-chip__note-ic:focus{background:var(--theme-accent);border-color:var(--theme-accent);color:#fff;outline:none}
+.res-chip__note-tip{position:absolute;bottom:calc(100% + 8px);right:0;z-index:80;
+  min-width:180px;max-width:300px;width:max-content;padding:8px 11px;border-radius:8px;
+  background:var(--card2);border:1px solid var(--border2);color:var(--text);
+  font-size:12px;font-weight:500;line-height:1.4;white-space:pre-wrap;text-align:left;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;
+  opacity:0;visibility:hidden;transform:translateY(4px);
+  transition:opacity .14s ease,transform .14s ease,visibility .14s ease}
+.res-chip__note-wrap:hover .res-chip__note-tip,
+.res-chip__note-wrap:focus-within .res-chip__note-tip{opacity:1;visibility:visible;transform:none}
+body[data-ui-style="paper"] .res-chip__note-tip{background:#ffffff;border-color:#2c2c2c;color:#161616;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+body[data-ui-style="paper"] .res-chip__note-ic{background:#f2efe8;border-color:#262626;color:#161616}
+body[data-ui-style="paper"] .res-chip__note-wrap:hover .res-chip__note-ic{background:#1f1f1f;color:#ffffff}
 
 /* ===== Модалка здоровья (?modal=health) ===== */
 .hp-modal-back{position:fixed;inset:0;z-index:240;background:rgba(6,8,20,.72);
