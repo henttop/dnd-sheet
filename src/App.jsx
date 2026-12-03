@@ -16,6 +16,7 @@ export default function App() {
   const [idx, setIdx] = useState(null);
   const [fresh, setFresh] = useState(false);
   const [sharedChar, setSharedChar] = useState(null);
+  const [loadingShare, setLoadingShare] = useState(() => Boolean(getShareTokenFromLocation()));
   const [ui, setUiState] = useState(getUi());
   const [showTheme, setShowTheme] = useState(false);
 
@@ -24,14 +25,20 @@ export default function App() {
   useEffect(() => {
     const loadFromHash = () => {
       const token = getShareTokenFromLocation();
-      if (!token) return;
+      if (!token) {
+        setLoadingShare(false);
+        return;
+      }
+      setLoadingShare(true);
       decodeShareToken(token)
         .then((charObj) => {
           setSharedChar(charObj);
           setIdx(null);
           setFresh(false);
+          setLoadingShare(false);
         })
         .catch((err) => {
+          setLoadingShare(false);
           toast("Не удалось открыть ссылку: " + (err?.message || "ошибка"), "err");
           clearShareHash();
         });
@@ -60,7 +67,9 @@ export default function App() {
     <>
       <CursorGlow />
       <div className="app-main">
-        {sharedChar != null ? (
+        {loadingShare ? (
+          <div style={{ padding: 40, textAlign: "center", color: "var(--dim)" }}>Загрузка персонажа…</div>
+        ) : sharedChar != null ? (
           <Sheet
             sharedChar={sharedChar}
             readOnly

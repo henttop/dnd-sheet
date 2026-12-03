@@ -20,10 +20,10 @@ function base64UrlToBytes(str) {
 async function streamTransform(bytes, streamCtor) {
   const ds = new streamCtor("gzip");
   const writer = ds.writable.getWriter();
-  writer.write(bytes);
-  writer.close();
-  const res = new Response(ds.readable);
-  const buf = await res.arrayBuffer();
+  const [buf] = await Promise.all([
+    new Response(ds.readable).arrayBuffer(),
+    writer.write(bytes).then(() => writer.close()),
+  ]);
   return new Uint8Array(buf);
 }
 
