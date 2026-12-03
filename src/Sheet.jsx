@@ -746,8 +746,10 @@ function RtBlock({ c, title, blockKey, onSave, compact }) {
   const [diePick, setDiePick] = useState(null);   // {el, x, y, formula} — выбор кубика / формулы
   const [formulasActive, setFormulasActive] = useState(true);
   const [richSuggest, setRichSuggest] = useState(null);
+  const [confirmCancel, setConfirmCancel] = useState(false);
   const allVars = useMemo(() => getVariableList(c), [c]);
   const richRef = useRef(null);
+  const initialDocRef = useRef(null);
   const doc = docOf(c, blockKey);
   const resources = Object.values(c.data.resources || {});
 
@@ -913,10 +915,25 @@ function RtBlock({ c, title, blockKey, onSave, compact }) {
     };
   }, [edit]);
 
-  const startEdit = () => setEdit(true);
+  const startEdit = () => {
+    initialDocRef.current = JSON.stringify(docOf(c, blockKey));
+    setConfirmCancel(false);
+    setEdit(true);
+  };
   const closeEdit = () => {
     if (richRef.current) richRef.current.dataset.filled = "";
+    setConfirmCancel(false);
     setEdit(false);
+  };
+  const requestCloseEdit = () => {
+    if (richRef.current && initialDocRef.current != null) {
+      const curStr = JSON.stringify(editorToDoc(richRef.current));
+      if (curStr !== initialDocRef.current) {
+        setConfirmCancel(true);
+        return;
+      }
+    }
+    closeEdit();
   };
   const save = () => {
     const el = richRef.current;
@@ -1266,9 +1283,14 @@ function RtBlock({ c, title, blockKey, onSave, compact }) {
 
   return (
     <div className="panel">
-      <h4 style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <h4 style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
         <span>{title.toUpperCase()}</span>
-        <button className="edit-toggle" onClick={() => { if (edit) closeEdit(); else startEdit(); }}>{edit ? "отмена" : "правка"}</button>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          {edit ? <button className="save-btn save-btn-top" onClick={save}>Сохранить</button> : null}
+          <button className="edit-toggle" onClick={() => { if (edit) requestCloseEdit(); else startEdit(); }}>
+            {edit ? "отмена" : "правка"}
+          </button>
+        </span>
       </h4>
       {edit ? (
         <>
@@ -1295,13 +1317,27 @@ function RtBlock({ c, title, blockKey, onSave, compact }) {
             />
           ) : null}
           <div style={{ display: "flex", gap: 10, marginTop: 6, alignItems: "center", flexWrap: "wrap" }}>
-            <button className="save-btn" onClick={save}>Сохранить</button>
             <label className="ed-toggle-formulas" title="Деактивировать формулы для редактирования как [[текст]]">
               <input type="checkbox" checked={formulasActive} onChange={toggleFormulasActive} />
               Формулы активны (Ctrl+D)
             </label>
             <span className="hint">{RT_HINT}</span>
           </div>
+          {confirmCancel ? (
+            <div className="modal-back" onMouseDown={() => setConfirmCancel(false)}>
+              <div className="modal del-modal" onMouseDown={e => e.stopPropagation()}>
+                <button className="modal-x" onClick={() => setConfirmCancel(false)}>×</button>
+                <h3 className="modal-title">ОТМЕНИТЬ ИЗМЕНЕНИЯ?</h3>
+                <p className="modal-text">
+                  В блоке «{title}» есть несохранённые изменения. Вы уверены, что хотите отменить их?
+                </p>
+                <div className="f-btns">
+                  <button className="f-btn" onClick={() => setConfirmCancel(false)}>Продолжить правку</button>
+                  <button className="f-btn danger" onClick={closeEdit}>Отменить изменения</button>
+                </div>
+              </div>
+            </div>
+          ) : null}
           {menu ? (
             <TextMenu x={menu.x} y={menu.y} resources={resources}
               onClose={() => setMenu(null)} onFormat={onFormat} onInsert={onInsert} />
