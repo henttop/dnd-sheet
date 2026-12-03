@@ -2265,6 +2265,19 @@ body[data-ui-style="paper"] .theme-style-dropdown {
   border-color: #a8a29e;
   border-radius: 2px;
 }
+.theme-style-preview.preview-noslop {
+  border-radius: 8px;
+  border-color: var(--border);
+  background: var(--bg);
+}
+.theme-style-preview.preview-noslop .tsp-bar {
+  border-radius: 4px;
+  height: 6px;
+}
+.theme-style-preview.preview-noslop .tsp-box {
+  border-radius: 4px;
+  border-color: var(--border);
+}
 .theme-style-meta {
   flex: 1;
   min-width: 0;
@@ -2777,6 +2790,140 @@ body[data-ui-style="paper"] .roll-toast {
   border-color: #2c2c2c;
   color: #161616;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* ======================================================================= */
+/* ===== СТИЛЬ 6: ЧИСТЫЙ / NO SLOP (noslop) — Linear / GitHub ============ */
+/* ======================================================================= */
+body[data-ui-style="noslop"] {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body[data-ui-style="noslop"] .cursor-glow-canvas {
+  display: none !important;
+}
+body[data-ui-style="noslop"] .charbar,
+body[data-ui-style="noslop"] .panel,
+body[data-ui-style="noslop"] .modal,
+body[data-ui-style="noslop"] .drawer,
+body[data-ui-style="noslop"] .char-card {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+body[data-ui-style="noslop"] .subvital,
+body[data-ui-style="noslop"] .cond-box,
+body[data-ui-style="noslop"] .hp-box,
+body[data-ui-style="noslop"] .sp-row,
+body[data-ui-style="noslop"] .spell-row,
+body[data-ui-style="noslop"] .sp-item,
+body[data-ui-style="noslop"] .wpn-card,
+body[data-ui-style="noslop"] .inv-row,
+body[data-ui-style="noslop"] .roll-toast {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: none;
+  background: var(--card);
+}
+body[data-ui-style="noslop"] .skill-row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+body[data-ui-style="noslop"] .skill-row::before,
+body[data-ui-style="noslop"] .skill-row::after,
+body[data-ui-style="noslop"] .stat-roll .roll-btn::before,
+body[data-ui-style="noslop"] .panel::before,
+body[data-ui-style="noslop"] .charbar::before {
+  display: none !important;
+}
+body[data-ui-style="noslop"] .skill-row:hover,
+body[data-ui-style="noslop"] .sp-row:hover,
+body[data-ui-style="noslop"] .spell-row:hover,
+body[data-ui-style="noslop"] .char-card:hover {
+  transform: none !important;
+  background: var(--card2);
+  border-color: var(--border2);
+  box-shadow: none !important;
+}
+body[data-ui-style="noslop"] .skill-row:hover .s-name {
+  text-shadow: none !important;
+}
+body[data-ui-style="noslop"] .skill-row .roll-btn,
+body[data-ui-style="noslop"] .stat-roll .roll-btn,
+body[data-ui-style="noslop"] .atk-val,
+body[data-ui-style="noslop"] .chip-sm,
+body[data-ui-style="noslop"] .lvl-chip,
+body[data-ui-style="noslop"] .gold-pill,
+body[data-ui-style="noslop"] .top-history-btn,
+body[data-ui-style="noslop"] .btn-json,
+body[data-ui-style="noslop"] .f-btn,
+body[data-ui-style="noslop"] .f-input,
+body[data-ui-style="noslop"] .passive,
+body[data-ui-style="noslop"] .sp-cast,
+body[data-ui-style="noslop"] .sp-filter,
+body[data-ui-style="noslop"] .sp-fchip,
+body[data-ui-style="noslop"] .sp-btn,
+body[data-ui-style="noslop"] .roller-btn,
+body[data-ui-style="noslop"] .theme-style-badge {
+  border-radius: 6px !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+body[data-ui-style="noslop"] .skill-row .roll-btn:hover,
+body[data-ui-style="noslop"] .stat-roll .roll-btn:hover,
+body[data-ui-style="noslop"] .atk-val:hover,
+body[data-ui-style="noslop"] .dot:hover,
+body[data-ui-style="noslop"] .history-fab:hover,
+body[data-ui-style="noslop"] .new-char:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+body[data-ui-style="noslop"] .skill-row.p1 .dot,
+body[data-ui-style="noslop"] .skill-row.p2 .dot {
+  background: var(--theme-accent) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body[data-ui-style="noslop"] .stat-head {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+body[data-ui-style="noslop"] .stat-head .score,
+body[data-ui-style="noslop"] .vital .v-main,
+body[data-ui-style="noslop"] .roll-btn,
+body[data-ui-style="noslop"] .atk-val,
+body[data-ui-style="noslop"] .hp-box {
+  font-variant-numeric: tabular-nums;
+  text-shadow: none !important;
+}
+body[data-ui-style="noslop"] .sheet-cols {
+  gap: 16px;
+  margin-top: 16px;
+}
+body[data-ui-style="noslop"] .stats-grid {
+  gap: 0 16px;
+}
+body[data-ui-style="noslop"] .stat {
+  margin-bottom: 16px;
+}
+body[data-ui-style="noslop"] .skill-list {
+  gap: 4px;
+}
+body[data-ui-style="noslop"] .tabs {
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+body[data-ui-style="noslop"] .tabs .tab {
+  border-radius: 6px 6px 0 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+body[data-ui-style="noslop"] .tabs .tab.on {
+  border-bottom: 2px solid var(--theme-accent);
+  box-shadow: none;
 }
 
 

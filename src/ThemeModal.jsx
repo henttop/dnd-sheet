@@ -40,6 +40,12 @@ export const UI_STYLES = [
     badge: "Ч/Б",
     desc: "Классический светлый чёрно-белый стиль печатного листа персонажа D&D.",
   },
+  {
+    id: "noslop",
+    name: "Чистый (No Slop)",
+    badge: "Linear / GitHub",
+    desc: "Сдержанный инженерный стиль без градиентов, свечений, пилюль и анимаций подъёма при наведении.",
+  },
 ];
 
 export function ThemeSettingsContent({ ui, setUi, initialTab = "style" }) {
