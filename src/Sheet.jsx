@@ -438,12 +438,15 @@ function StatBlock({ c, st, onSave }) {
 function SaveBtn({ c, st, onSave }) {
   const [anchor, setAnchor] = useState(null);
   const b = saveBonus(c, st);
+  const prof = saveProf(c, st);
   return (
     <span style={{ position: "relative" }}>
       <button className="roll-btn" onClick={e => window.__rollD20(`Спасбросок ${STAT_NAMES[st]}`, b, "")}
         onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setAnchor(e.currentTarget); }}>
-        <span className="dot-mini" onClick={e => { e.stopPropagation(); setAnchor(e.currentTarget); }}
-          onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setAnchor(e.currentTarget); }}>◉</span>
+        <span className={"dot-mini" + (prof ? " on" : "")}
+          title={prof ? "Владение спасброском" : "Нет владения (клик — изменить)"}
+          onClick={e => { e.stopPropagation(); setAnchor(e.currentTarget); }}
+          onContextMenu={e => { e.preventDefault(); e.stopPropagation(); setAnchor(e.currentTarget); }} />
         Спасбросок <b>{signed(b)}</b>
       </button>
       {anchor ? (

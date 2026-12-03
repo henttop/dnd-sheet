@@ -389,8 +389,11 @@ select optgroup {
   box-shadow:0 4px 12px rgba(0,0,0,.4),0 0 12px var(--theme-glow)}
 .stat-roll .roll-btn:hover::before{opacity:var(--pill-spotlight-alpha, 0.7)}
 .stat-roll .roll-btn b{font-size:12px;position:relative;z-index:2}
-.dot-mini{font-size:9px;color:var(--dim2);cursor:pointer;line-height:1;position:relative;z-index:2}
-.dot-mini:hover{color:var(--purple2)}
+.dot-mini{width:13px;height:13px;border-radius:50%;background:#20222c;border:1.5px solid var(--dim2);flex:none;cursor:pointer;position:relative;z-index:2;display:inline-block;transition:transform .15s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.dot-mini.on{background:var(--theme-accent);border-color:var(--theme-accent2);box-shadow:0 0 6px var(--theme-glow)}
+.dot-mini:hover{transform:scale(1.2);border-color:var(--purple2)}
+body[data-ui-style="paper"] .dot-mini{background:#ffffff;border-color:#262626}
+body[data-ui-style="paper"] .dot-mini.on{background:#1f1f1f;border-color:#1f1f1f;box-shadow:none}
 .skill-list{display:flex;flex-direction:column;gap:3px}
 .skill-row{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#303f77,#29335b);
   border:1px solid var(--theme-soft-border);border-radius:999px;padding:3px 5px 3px 8px;
