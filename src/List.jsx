@@ -175,9 +175,6 @@ export const Avatar = React.memo(function Avatar({ c, cls = "" }) {
       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
         <path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z" />
       </svg>
-      {shareIdx != null && characters[shareIdx] ? (
-        <ShareModal char={characters[shareIdx]} onClose={() => setShareIdx(null)} />
-      ) : null}
     </div>
   );
 });
