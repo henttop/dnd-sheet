@@ -234,7 +234,7 @@ function RollCard({ st, ui, onClose, old }) {
       <div className="rp-body">
         <div className={"rp-die" + mood}>
           {st.faces ? (
-            <span className="rp-glyph" style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <span className="rp-glyph">
               <DieShape faces={st.faces} size={34} />
               {st.diceRaw && st.diceRaw.length === 1 ? (
                 <span className="rp-die-n">{st.diceRaw[0]}</span>
@@ -356,18 +356,99 @@ export function DiceTower() {
   );
 }
 
-function DieShape({ faces, size = 24 }) {
-  const icons = {
-    2: <circle cx="13" cy="13" r="9" />,
-    4: <path d="M13 3l10 18H3z" />,
-    6: <rect x="5" y="5" width="16" height="16" rx="2" />,
-    8: <path d="M13 3l9 10-9 10-9-10z" />,
-    10: <path d="M13 2l8 5v12l-8 5-8-5V7z" />,
-    12: <path d="M13 3l9 6v8l-9 6-9-6V9z" />,
-    20: <path d="M13 2l10 7v9l-10 7-10-7V9z" />,
-    100: <path d="M13 2l10 7-4 16H7L3 9z" />,
-  };
-  return <svg width={size} height={size} viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="1.4">{icons[faces] || icons[20]}</svg>;
+function DieShape({ faces, size = 26 }) {
+  const f = Number(faces);
+  let body;
+  switch (f) {
+    case 2:
+      body = (
+        <>
+          <circle cx="13" cy="13" r="9.5" fill="currentColor" fillOpacity="0.1" />
+          <circle cx="13" cy="13" r="6.8" strokeOpacity="0.65" />
+          <path d="M10.5 9.5l5 7" strokeOpacity="0.55" />
+        </>
+      );
+      break;
+    case 4:
+      // Объёмный тетраэдр с двумя видимыми гранями
+      body = (
+        <>
+          <path d="M13 2.5L23.2 20.5H2.8z" fill="currentColor" fillOpacity="0.08" />
+          <path d="M13 2.5L15 22.8L23.2 20.5z" fill="currentColor" fillOpacity="0.16" stroke="none" />
+          <path d="M13 2.5L15 22.8M2.8 20.5L15 22.8L23.2 20.5" strokeOpacity="0.85" />
+        </>
+      );
+      break;
+    case 6:
+      // Изометрический 3D-куб
+      body = (
+        <>
+          <path d="M13 2.6l8.8 5v10.8L13 23.4l-8.8-5V7.6z" fill="currentColor" fillOpacity="0.08" />
+          <path d="M13 2.6l8.8 5L13 12.6 4.2 7.6z" fill="currentColor" fillOpacity="0.18" stroke="none" />
+          <path d="M13 12.6l8.8-5v10.8L13 23.4z" fill="currentColor" fillOpacity="0.1" stroke="none" />
+          <path d="M4.2 7.6L13 12.6l8.8-5M13 12.6v10.8" />
+        </>
+      );
+      break;
+    case 8:
+      // Объёмный октаэдр с центральной гранью
+      body = (
+        <>
+          <path d="M13 2.2l9.5 10.8L13 23.8 3.5 13z" fill="currentColor" fillOpacity="0.08" />
+          <path d="M13 2.2l5.2 14H7.8z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M3.5 13l4.3 3.2L13 23.8l5.2-7.6 4.3-3.2" />
+        </>
+      );
+      break;
+    case 10:
+      // Объёмный дельтаэдр (d10)
+      body = (
+        <>
+          <path d="M13 2l8.8 8.4L13 24 4.2 10.4z" fill="currentColor" fillOpacity="0.08" />
+          <path d="M13 2l4.4 9.5L13 17.5l-4.4-6z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M4.2 10.4l4.4 1.1M21.8 10.4l-4.4 1.1M13 17.5V24" />
+        </>
+      );
+      break;
+    case 12:
+      // Объёмный додекаэдр с центральным пятиугольником
+      body = (
+        <>
+          <path d="M13 2.2l6.4 2.3 3.9 5.5v6l-3.9 5.5L13 23.8l-6.4-2.3-3.9-5.5v-6l3.9-5.5z" fill="currentColor" fillOpacity="0.08" />
+          <path d="M13 7.4l5 3.6-1.9 5.8H9.9L8 11z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M13 2.2v5.2M23.3 10l-5.3 1M19.4 21.5l-3.3-4.7M6.6 21.5l3.3-4.7M2.7 10l5.3 1" />
+        </>
+      );
+      break;
+    case 100:
+      // Двойной d10-процентник
+      body = (
+        <>
+          <path d="M10.5 3l6.8 6.8-6.8 11.2L3.7 9.8z" fill="currentColor" fillOpacity="0.08" />
+          <path d="M10.5 3l3.1 7.2-3.1 4.6-3.1-4.6z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M10.5 14.8V21" />
+          <path d="M16.5 5.5l6.4 6.2-6.4 10.5-3.2-5.2" fill="currentColor" fillOpacity="0.1" />
+          <path d="M16.5 5.5l2.7 6.5-2.7 4.2" />
+        </>
+      );
+      break;
+    case 20:
+    default:
+      // Объёмный икосаэдр (d20)
+      body = (
+        <>
+          <path d="M13 2L22.5 7.5v11L13 24 3.5 18.5v-11z" fill="currentColor" fillOpacity="0.08" />
+          <path d="M13 7.2L18.4 16.5H7.6z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M13 2v5.2M22.5 7.5L18.4 16.5M22.5 18.5L18.4 16.5M13 24l5.4-7.5M13 24l-5.4-7.5M3.5 18.5l4.1-2M3.5 7.5l4.1 9M3.5 7.5L13 7.2M22.5 7.5L13 7.2" />
+        </>
+      );
+      break;
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" strokeLinecap="round">
+      {body}
+    </svg>
+  );
 }
 
 /* ================= Инлайн-редактирование значения ================= */
