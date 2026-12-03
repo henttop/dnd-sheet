@@ -397,10 +397,13 @@ export default function CursorGlow() {
     const root = document.documentElement;
     const body = document.body;
     const colorId = ui.cursorColor || "purple";
+    const styleId = ui.uiStyle || "default";
     const cfg = CURSOR_COLORS[colorId] || CURSOR_COLORS.purple;
 
     root.dataset.theme = colorId;
     body.dataset.theme = colorId;
+    root.dataset.uiStyle = styleId;
+    body.dataset.uiStyle = styleId;
 
     root.style.setProperty("--theme-accent", cfg.accent);
     root.style.setProperty("--theme-accent2", cfg.accent2);
@@ -459,6 +462,7 @@ export default function CursorGlow() {
     ui.cursorDotSpacing,
     ui.cursorRadius,
     ui.cursorColor,
+    ui.uiStyle,
     ui.cursorCenterDot,
     ui.pillHover,
     ui.pillSpotlight,

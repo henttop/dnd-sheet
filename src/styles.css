@@ -2134,6 +2134,346 @@ body.no-pill-hover .panel:hover {
   box-shadow: none !important;
 }
 
+/* ===== Карточки выбора стиля интерфейса в ThemeModal ===== */
+.theme-style-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.theme-style-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.theme-style-card:hover {
+  border-color: var(--border2);
+  background: rgba(255, 255, 255, 0.05);
+}
+.theme-style-card.is-active {
+  border-color: var(--theme-accent);
+  background: var(--theme-soft-bg);
+  box-shadow: 0 0 0 1px var(--theme-soft-border2), 0 4px 16px var(--theme-glow-sm);
+}
+.theme-style-preview {
+  width: 58px;
+  height: 44px;
+  flex: none;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #14172b;
+  border: 1px solid #3b4468;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.theme-style-preview .tsp-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--theme-accent);
+  opacity: 0.85;
+}
+.theme-style-preview .tsp-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  flex: 1;
+}
+.theme-style-preview .tsp-box {
+  background: #232946;
+  border: 1px solid #2e3554;
+  border-radius: 4px;
+}
+.theme-style-preview.preview-strict {
+  border-radius: 2px;
+  background: #11131a;
+  border-color: #4a5268;
+}
+.theme-style-preview.preview-strict .tsp-bar { border-radius: 1px; height: 6px; }
+.theme-style-preview.preview-strict .tsp-box { border-radius: 1px; background: #181c26; border-color: #3a4154; }
+.theme-style-preview.preview-grimoire {
+  border-radius: 6px;
+  background: #1a140f;
+  border: 1px solid #8a6d3b;
+}
+.theme-style-preview.preview-grimoire .tsp-bar { background: #c59b49; border-radius: 2px; }
+.theme-style-preview.preview-grimoire .tsp-box { background: #241c15; border-color: #5c4829; border-radius: 3px; }
+.theme-style-preview.preview-arcane {
+  border-radius: 10px;
+  background: rgba(12, 16, 36, 0.9);
+  border: 1px solid var(--theme-accent2);
+  box-shadow: 0 0 10px var(--theme-glow-sm);
+}
+.theme-style-preview.preview-arcane .tsp-box {
+  background: rgba(30, 38, 72, 0.65);
+  border-color: var(--theme-soft-border2);
+}
+.theme-style-preview.preview-compact {
+  border-radius: 6px;
+  padding: 3px;
+  gap: 2px;
+}
+.theme-style-preview.preview-compact .tsp-bar { height: 5px; }
+.theme-style-preview.preview-compact .tsp-cols { gap: 2px; }
+.theme-style-meta {
+  flex: 1;
+  min-width: 0;
+}
+.theme-style-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.theme-style-name {
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.theme-style-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--dim);
+}
+.theme-style-card.is-active .theme-style-badge {
+  background: var(--theme-soft-bg2);
+  color: var(--theme-accent2);
+}
+.theme-style-desc {
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.35;
+}
+
+/* ======================================================================= */
+/* ===== СТИЛЬ 1: СТРОГИЙ (strict) — тактический минимализм ============== */
+/* ======================================================================= */
+body[data-ui-style="strict"] {
+  --bg: #0f1117;
+  --bg2: #141720;
+  --panel: #161a24;
+  --card: #1b202c;
+  --card2: #222838;
+  --border: #32394a;
+  --border2: #4b556e;
+}
+body[data-ui-style="strict"] .charbar,
+body[data-ui-style="strict"] .panel,
+body[data-ui-style="strict"] .stat-card,
+body[data-ui-style="strict"] .subvital,
+body[data-ui-style="strict"] .cond-box,
+body[data-ui-style="strict"] .hp-box,
+body[data-ui-style="strict"] .char-card,
+body[data-ui-style="strict"] .modal,
+body[data-ui-style="strict"] .sp-row,
+body[data-ui-style="strict"] .sp-item,
+body[data-ui-style="strict"] .wpn-card,
+body[data-ui-style="strict"] .inv-row {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+body[data-ui-style="strict"] .skill-row,
+body[data-ui-style="strict"] .roll-btn,
+body[data-ui-style="strict"] .atk-val,
+body[data-ui-style="strict"] .chip-sm,
+body[data-ui-style="strict"] .lvl-chip,
+body[data-ui-style="strict"] .gold-pill,
+body[data-ui-style="strict"] .top-history-btn,
+body[data-ui-style="strict"] .tab,
+body[data-ui-style="strict"] .btn-json,
+body[data-ui-style="strict"] .f-input,
+body[data-ui-style="strict"] .f-btn {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+body[data-ui-style="strict"] .charbar {
+  border-left: 3px solid var(--theme-accent);
+  background: #141822;
+}
+body[data-ui-style="strict"] .panel {
+  background: #151923;
+  border-color: #2d3446;
+}
+body[data-ui-style="strict"] .skill-row {
+  background: #1a1f2b;
+  border: 1px solid #282f40;
+}
+body[data-ui-style="strict"] .skill-row:hover {
+  transform: none !important;
+  border-color: var(--theme-accent) !important;
+}
+body[data-ui-style="strict"] .roll-btn,
+body[data-ui-style="strict"] .atk-val,
+body[data-ui-style="strict"] .stat-score,
+body[data-ui-style="strict"] .v-main,
+body[data-ui-style="strict"] .hp-box {
+  font-variant-numeric: tabular-nums;
+}
+body[data-ui-style="strict"] .tabs {
+  border-bottom: 1px solid var(--border);
+  gap: 4px;
+}
+body[data-ui-style="strict"] .tabs .tab {
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+body[data-ui-style="strict"] .tabs .tab.on {
+  background: var(--card);
+  border-color: var(--border2);
+  border-top: 2px solid var(--theme-accent);
+}
+
+/* ======================================================================= */
+/* ===== СТИЛЬ 2: ГРИМУАР (grimoire) — книжный / пергаментный =========== */
+/* ======================================================================= */
+body[data-ui-style="grimoire"] {
+  --bg: #14100c;
+  --bg2: #1b1510;
+  --panel: #201913;
+  --card: #282018;
+  --card2: #32271d;
+  --border: #4a3a28;
+  --border2: #755b3d;
+  --text: #f1e6d2;
+  --dim: #b5a389;
+  --dim2: #87755d;
+  background: radial-gradient(circle at top, #231a12 0%, #120e0a 70%);
+}
+body[data-ui-style="grimoire"] .cb-name,
+body[data-ui-style="grimoire"] .stat-title,
+body[data-ui-style="grimoire"] .panel h4,
+body[data-ui-style="grimoire"] .list-title,
+body[data-ui-style="grimoire"] .modal-title {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  letter-spacing: 0.4px;
+}
+body[data-ui-style="grimoire"] .charbar,
+body[data-ui-style="grimoire"] .panel,
+body[data-ui-style="grimoire"] .modal,
+body[data-ui-style="grimoire"] .char-card {
+  border-radius: 8px;
+  border-color: #6b5335;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.12), 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+body[data-ui-style="grimoire"] .skill-row,
+body[data-ui-style="grimoire"] .subvital,
+body[data-ui-style="grimoire"] .cond-box {
+  background: rgba(38, 29, 21, 0.85);
+  border-color: #4d3c29;
+  border-radius: 6px;
+}
+body[data-ui-style="grimoire"] .tabs .tab.on {
+  color: #f6d58e;
+  border-bottom-color: #d4a64a;
+}
+body[data-ui-style="grimoire"] .hp-box {
+  border-color: #5c7c48;
+}
+
+/* ======================================================================= */
+/* ===== СТИЛЬ 3: АРКАНА (arcane) — стеклянный неон HUD ================== */
+/* ======================================================================= */
+body[data-ui-style="arcane"] {
+  --bg: #090b16;
+  --bg2: #0d1022;
+  --panel: rgba(18, 23, 46, 0.72);
+  --card: rgba(24, 31, 62, 0.78);
+  --card2: rgba(34, 44, 86, 0.85);
+  --border: rgba(120, 140, 220, 0.22);
+  --border2: var(--theme-soft-border2);
+}
+body[data-ui-style="arcane"] .charbar,
+body[data-ui-style="arcane"] .panel,
+body[data-ui-style="arcane"] .modal,
+body[data-ui-style="arcane"] .char-card {
+  border: 1px solid var(--theme-soft-border);
+  box-shadow: 0 0 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+body[data-ui-style="arcane"] .charbar {
+  border-color: var(--theme-soft-border2);
+  box-shadow: 0 0 24px var(--theme-glow-sm), inset 0 0 18px var(--theme-soft-bg);
+}
+body[data-ui-style="arcane"] .stat-score,
+body[data-ui-style="arcane"] .v-main {
+  text-shadow: 0 0 12px var(--theme-glow);
+}
+body[data-ui-style="arcane"] .tabs .tab.on {
+  box-shadow: 0 2px 12px var(--theme-glow-sm);
+  border-color: var(--theme-accent);
+}
+body[data-ui-style="arcane"] .skill-row {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(20, 26, 52, 0.65);
+}
+
+/* ======================================================================= */
+/* ===== СТИЛЬ 4: КОМПАКТНЫЙ (compact) — максимум на экране ============== */
+/* ======================================================================= */
+body[data-ui-style="compact"] .sheet-wrap {
+  padding: 8px 12px 24px;
+}
+body[data-ui-style="compact"] .topbar {
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+body[data-ui-style="compact"] .charbar {
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+body[data-ui-style="compact"] .subvitals {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+body[data-ui-style="compact"] .subvital,
+body[data-ui-style="compact"] .cond-box {
+  padding: 6px 10px;
+  min-height: 44px;
+}
+body[data-ui-style="compact"] .sheet-cols {
+  gap: 10px;
+}
+body[data-ui-style="compact"] .stats-grid {
+  gap: 8px;
+}
+body[data-ui-style="compact"] .stat-col {
+  gap: 8px;
+}
+body[data-ui-style="compact"] .stat-card,
+body[data-ui-style="compact"] .panel {
+  padding: 10px 11px;
+  border-radius: 10px;
+}
+body[data-ui-style="compact"] .skill-row {
+  padding: 3px 7px;
+  min-height: 24px;
+  font-size: 12px;
+}
+body[data-ui-style="compact"] .stat-roll .roll-btn {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+body[data-ui-style="compact"] .sp-row {
+  padding: 6px 10px;
+}
+body[data-ui-style="compact"] .att-table th,
+body[data-ui-style="compact"] .att-table td {
+  padding: 6px 8px;
+}
+
 
 
 

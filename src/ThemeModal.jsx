@@ -3,9 +3,43 @@ import { getUi, setUi, subscribeUi } from "./uistore.js";
 import { CURSOR_COLORS } from "./CursorGlow.jsx";
 import { Toggle } from "./ui.jsx";
 
-export function ThemeSettingsContent({ ui, setUi, initialTab = "cursor" }) {
+export const UI_STYLES = [
+  {
+    id: "default",
+    name: "Обычный",
+    badge: "Стандарт",
+    desc: "Фирменный сбалансированный стиль с мягкими скруглениями и объёмными плашками.",
+  },
+  {
+    id: "strict",
+    name: "Строгий",
+    badge: "Тактический",
+    desc: "Чёткие линии, минимальные скругления, контрастные рамки и деловая геометрия без лишнего блеска.",
+  },
+  {
+    id: "grimoire",
+    name: "Гримуар",
+    badge: "Книжный",
+    desc: "Атмосфера настольного фолианта: тёплые тёмно-пергаментные тона, бронзовые рамки и заголовки с засечками.",
+  },
+  {
+    id: "arcane",
+    name: "Аркана",
+    badge: "Неон HUD",
+    desc: "Стеклянные полупрозрачные панели с выраженным неоновым контуром и свечением активных элементов.",
+  },
+  {
+    id: "compact",
+    name: "Компактный",
+    badge: "Плотный",
+    desc: "Уменьшенные отступы и плотная сетка, чтобы на одном экране помещалось максимум информации.",
+  },
+];
+
+export function ThemeSettingsContent({ ui, setUi, initialTab = "style" }) {
   const [tab, setTab] = useState(initialTab);
 
+  const showStyle = tab === "style" || tab === "all";
   const showCursor = tab === "cursor" || tab === "all";
   const showPills = tab === "pills" || tab === "all";
 
@@ -13,6 +47,13 @@ export function ThemeSettingsContent({ ui, setUi, initialTab = "cursor" }) {
     <div className="theme-settings-content">
       {/* Быстрое переключение категорий настроек */}
       <div className="theme-nav-tabs">
+        <button
+          type="button"
+          className={"theme-nav-tab" + (tab === "style" ? " is-active" : "")}
+          onClick={() => setTab("style")}
+        >
+          📐 Стиль
+        </button>
         <button
           type="button"
           className={"theme-nav-tab" + (tab === "cursor" ? " is-active" : "")}
@@ -35,6 +76,46 @@ export function ThemeSettingsContent({ ui, setUi, initialTab = "cursor" }) {
           📋 Все
         </button>
       </div>
+
+      {/* Секция: Стиль интерфейса */}
+      {showStyle && (
+        <div className="theme-section">
+          <div className="theme-item-info" style={{ marginBottom: 10 }}>
+            <div className="theme-item-title">Стиль интерфейса</div>
+            <div className="theme-item-desc">
+              Меняет внешний вид всего листа персонажа: форму рамок, плотность сетки, типографику и атмосферу панелей.
+            </div>
+          </div>
+          <div className="theme-style-grid">
+            {UI_STYLES.map((st) => {
+              const isActive = (ui.uiStyle || "default") === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  className={"theme-style-card" + (isActive ? " is-active" : "")}
+                  onClick={() => setUi({ uiStyle: st.id })}
+                >
+                  <div className={`theme-style-preview preview-${st.id}`} aria-hidden="true">
+                    <div className="tsp-bar" />
+                    <div className="tsp-cols">
+                      <div className="tsp-box" />
+                      <div className="tsp-box" />
+                    </div>
+                  </div>
+                  <div className="theme-style-meta">
+                    <div className="theme-style-head">
+                      <span className="theme-style-name">{st.name}</span>
+                      <span className="theme-style-badge">{st.badge}</span>
+                    </div>
+                    <div className="theme-style-desc">{st.desc}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Секция: Глубокий тёмный фон (в Курсоре и во Всех) */}
       {showCursor && (
@@ -367,6 +448,7 @@ export default function ThemeModal({ onClose }) {
     if (window.confirm("Сбросить все настройки оформления к значениям по умолчанию?")) {
       setUi({
         darkerBg: true,
+        uiStyle: "default",
         cursorGlow: true,
         cursorDotGrid: true,
         cursorDotSpacing: 28,

@@ -8,6 +8,7 @@ let state = {
   srd52: true,         // справочник заклинаний SRD 5.2 вместо 5.1
   lang: "srd",
   darkerBg: true,      // сверхтёмный фон (deep dark)
+  uiStyle: "default",  // стиль интерфейса (default, strict, grimoire, arcane, compact)
   cursorGlow: true,    // эффект мягкой подсветки за курсором
   cursorDotGrid: true, // сетка из точек вокруг курсора (dot matrix)
   cursorDotSpacing: 28, // расстояние между точками сетки в пикселях (16 - 56)
