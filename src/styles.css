@@ -2135,10 +2135,41 @@ body.no-pill-hover .panel:hover {
 }
 
 /* ===== Карточки выбора стиля интерфейса в ThemeModal ===== */
-.theme-style-grid {
+.theme-style-select {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+.theme-style-trigger {
+  border-color: var(--border2);
+  background: var(--theme-soft-bg);
+}
+.theme-style-trigger.is-open {
+  border-color: var(--theme-accent);
+}
+.theme-style-arrow {
+  flex: none;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--dim);
+  padding: 0 4px;
+  transition: transform .18s ease, color .18s ease;
+}
+.theme-style-arrow.is-open {
+  transform: rotate(180deg);
+  color: var(--theme-accent2);
+}
+.theme-style-dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.14);
+}
+body[data-ui-style="paper"] .theme-style-dropdown {
+  background: #efede7;
 }
 .theme-style-card {
   display: flex;

@@ -44,6 +44,9 @@ export const UI_STYLES = [
 
 export function ThemeSettingsContent({ ui, setUi, initialTab = "style" }) {
   const [tab, setTab] = useState(initialTab);
+  const [styleOpen, setStyleOpen] = useState(false);
+
+  const activeStyle = UI_STYLES.find((s) => s.id === (ui.uiStyle || "default")) || UI_STYLES[0];
 
   const showStyle = tab === "style" || tab === "all";
   const showCursor = tab === "cursor" || tab === "all";
@@ -92,33 +95,63 @@ export function ThemeSettingsContent({ ui, setUi, initialTab = "style" }) {
               Меняет внешний вид всего листа персонажа: форму рамок, плотность сетки, типографику и атмосферу панелей.
             </div>
           </div>
-          <div className="theme-style-grid">
-            {UI_STYLES.map((st) => {
-              const isActive = (ui.uiStyle || "default") === st.id;
-              return (
-                <button
-                  key={st.id}
-                  type="button"
-                  className={"theme-style-card" + (isActive ? " is-active" : "")}
-                  onClick={() => setUi({ uiStyle: st.id })}
-                >
-                  <div className={`theme-style-preview preview-${st.id}`} aria-hidden="true">
-                    <div className="tsp-bar" />
-                    <div className="tsp-cols">
-                      <div className="tsp-box" />
-                      <div className="tsp-box" />
-                    </div>
-                  </div>
-                  <div className="theme-style-meta">
-                    <div className="theme-style-head">
-                      <span className="theme-style-name">{st.name}</span>
-                      <span className="theme-style-badge">{st.badge}</span>
-                    </div>
-                    <div className="theme-style-desc">{st.desc}</div>
-                  </div>
-                </button>
-              );
-            })}
+          <div className="theme-style-select">
+            <button
+              type="button"
+              className={"theme-style-card theme-style-trigger" + (styleOpen ? " is-open" : "")}
+              onClick={() => setStyleOpen((v) => !v)}
+              aria-expanded={styleOpen}
+            >
+              <div className={`theme-style-preview preview-${activeStyle.id}`} aria-hidden="true">
+                <div className="tsp-bar" />
+                <div className="tsp-cols">
+                  <div className="tsp-box" />
+                  <div className="tsp-box" />
+                </div>
+              </div>
+              <div className="theme-style-meta">
+                <div className="theme-style-head">
+                  <span className="theme-style-name">{activeStyle.name}</span>
+                  <span className="theme-style-badge">{activeStyle.badge}</span>
+                </div>
+                <div className="theme-style-desc">{activeStyle.desc}</div>
+              </div>
+              <span className={"theme-style-arrow" + (styleOpen ? " is-open" : "")} aria-hidden="true">▾</span>
+            </button>
+
+            {styleOpen && (
+              <div className="theme-style-dropdown">
+                {UI_STYLES.map((st) => {
+                  const isActive = activeStyle.id === st.id;
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      className={"theme-style-card" + (isActive ? " is-active" : "")}
+                      onClick={() => {
+                        setUi({ uiStyle: st.id });
+                        setStyleOpen(false);
+                      }}
+                    >
+                      <div className={`theme-style-preview preview-${st.id}`} aria-hidden="true">
+                        <div className="tsp-bar" />
+                        <div className="tsp-cols">
+                          <div className="tsp-box" />
+                          <div className="tsp-box" />
+                        </div>
+                      </div>
+                      <div className="theme-style-meta">
+                        <div className="theme-style-head">
+                          <span className="theme-style-name">{st.name}</span>
+                          <span className="theme-style-badge">{st.badge}</span>
+                        </div>
+                        <div className="theme-style-desc">{st.desc}</div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}
