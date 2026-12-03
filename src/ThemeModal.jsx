@@ -34,6 +34,12 @@ export const UI_STYLES = [
     badge: "Карточный",
     desc: "Крупные плавные скругления, увеличенное пространство между блоками и мягкие объёмные тени.",
   },
+  {
+    id: "paper",
+    name: "Лист бумаги",
+    badge: "Ч/Б",
+    desc: "Классический светлый чёрно-белый стиль печатного листа персонажа D&D.",
+  },
 ];
 
 export function ThemeSettingsContent({ ui, setUi, initialTab = "style" }) {

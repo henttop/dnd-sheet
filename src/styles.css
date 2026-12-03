@@ -2220,6 +2220,20 @@ body.no-pill-hover .panel:hover {
 }
 .theme-style-preview.preview-soft .tsp-bar { border-radius: 999px; height: 6px; }
 .theme-style-preview.preview-soft .tsp-box { border-radius: 8px; }
+.theme-style-preview.preview-paper {
+  background: #f5f3ee;
+  border-color: #262626;
+  border-radius: 4px;
+}
+.theme-style-preview.preview-paper .tsp-bar {
+  background: #222222;
+  border-radius: 2px;
+}
+.theme-style-preview.preview-paper .tsp-box {
+  background: #ffffff;
+  border-color: #a8a29e;
+  border-radius: 2px;
+}
 .theme-style-meta {
   flex: 1;
   min-width: 0;
@@ -2531,6 +2545,207 @@ body[data-ui-style="soft"] .sheet-cols {
 }
 body[data-ui-style="soft"] .stats-grid {
   gap: 0 18px;
+}
+
+/* ======================================================================= */
+/* ===== СТИЛЬ 5: ЛИСТ БУМАГИ (paper) — классический чёрно-белый лист ==== */
+/* ======================================================================= */
+body[data-ui-style="paper"],
+body.darker-bg[data-ui-style="paper"] {
+  color-scheme: light;
+  --bg: #f3f1ec;
+  --bg2: #eae7df;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --card2: #f4f2ed;
+  --border: #cfc9be;
+  --border2: #8c867a;
+  --text: #161616;
+  --dim: #57534e;
+  --dim2: #78716c;
+  --theme-accent: #1f1f1f;
+  --theme-accent2: #404040;
+  --theme-accent-dark: #0a0a0a;
+  --theme-btn: #1f1f1f;
+  --theme-btn2: #3b3b3b;
+  --accent: #1f1f1f;
+  --accent2: #404040;
+  --purple: #1f1f1f;
+  --purple2: #404040;
+  --theme-glow: rgba(0, 0, 0, 0.10);
+  --theme-glow-sm: rgba(0, 0, 0, 0.06);
+  --theme-glow-lg: rgba(0, 0, 0, 0.16);
+  --theme-spotlight-1: rgba(0, 0, 0, 0.05);
+  --theme-spotlight-2: rgba(0, 0, 0, 0.02);
+  --theme-soft-bg: rgba(0, 0, 0, 0.045);
+  --theme-soft-bg2: rgba(0, 0, 0, 0.09);
+  --theme-soft-border: rgba(0, 0, 0, 0.22);
+  --theme-soft-border2: rgba(0, 0, 0, 0.45);
+  --green: #166534;
+  --red: #b91c1c;
+  --gold: #854d0e;
+  --cyan: #0e7490;
+  background: #f3f1ec !important;
+  color: #161616;
+}
+body[data-ui-style="paper"] .cursor-glow-canvas {
+  opacity: 0.14;
+}
+body[data-ui-style="paper"] .topbar,
+body.darker-bg[data-ui-style="paper"] .topbar {
+  background: rgba(243, 241, 236, 0.94);
+  border-bottom: 1px solid #d4cfc4;
+}
+body[data-ui-style="paper"] .charbar,
+body[data-ui-style="paper"] .panel,
+body[data-ui-style="paper"] .subvital,
+body[data-ui-style="paper"] .cond-box,
+body[data-ui-style="paper"] .char-card,
+body[data-ui-style="paper"] .modal,
+body[data-ui-style="paper"] .drawer,
+body.darker-bg[data-ui-style="paper"] .modal,
+body.darker-bg[data-ui-style="paper"] .drawer {
+  background: #ffffff;
+  border-color: #2c2c2c;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+body[data-ui-style="paper"] .charbar {
+  border-width: 1.5px;
+}
+body[data-ui-style="paper"] .stat-head {
+  border-bottom-color: #2c2c2c;
+}
+body[data-ui-style="paper"] .skill-row,
+body[data-ui-style="paper"] .sp-row,
+body[data-ui-style="paper"] .spell-row {
+  background: #faf9f6 !important;
+  border: 1px solid #c9c3b8;
+  border-radius: 6px;
+  color: #161616;
+}
+body[data-ui-style="paper"] .skill-row:hover,
+body[data-ui-style="paper"] .sp-row:hover,
+body[data-ui-style="paper"] .spell-row:hover {
+  background: #eeebe3 !important;
+  border-color: #262626 !important;
+  box-shadow: none;
+}
+body[data-ui-style="paper"] .skill-row:hover .s-name {
+  color: #161616 !important;
+  text-shadow: none !important;
+}
+body[data-ui-style="paper"] .skill-row .dot {
+  background: #ffffff;
+  border: 1.5px solid #262626;
+}
+body[data-ui-style="paper"] .skill-row.p1 .dot,
+body[data-ui-style="paper"] .skill-row.p2 .dot {
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+}
+body[data-ui-style="paper"] .skill-row .roll-btn,
+body[data-ui-style="paper"] .stat-roll .roll-btn,
+body[data-ui-style="paper"] .atk-val,
+body[data-ui-style="paper"] .passive,
+body[data-ui-style="paper"] .chip-sm,
+body[data-ui-style="paper"] .btn-json,
+body[data-ui-style="paper"] .top-history-btn,
+body[data-ui-style="paper"] .gold-pill {
+  background: #f2efe8;
+  border: 1px solid #a8a29e;
+  color: #161616;
+}
+body[data-ui-style="paper"] .skill-row:hover .roll-btn,
+body[data-ui-style="paper"] .stat-roll .roll-btn:hover,
+body[data-ui-style="paper"] .atk-val:hover,
+body[data-ui-style="paper"] .top-history-btn:hover {
+  background: #e2ded4 !important;
+  border-color: #1f1f1f !important;
+  color: #161616 !important;
+  box-shadow: none !important;
+}
+body[data-ui-style="paper"] .chip-sm.on,
+body[data-ui-style="paper"] .sp-filter.on,
+body[data-ui-style="paper"] .sp-fchip.on,
+body[data-ui-style="paper"] .sp-btn.on,
+body[data-ui-style="paper"] .f-btn.primary,
+body[data-ui-style="paper"] .seg-btn.on,
+body[data-ui-style="paper"] .lvl-chip {
+  background: #1f1f1f !important;
+  border-color: #1f1f1f !important;
+  color: #ffffff !important;
+}
+body[data-ui-style="paper"] .xp-track,
+body.darker-bg[data-ui-style="paper"] .xp-track {
+  background: #e5e2da;
+  border: 1px solid #a8a29e;
+}
+body[data-ui-style="paper"] .xp-fill {
+  background: #2c2c2c;
+}
+body[data-ui-style="paper"] .xp-label {
+  color: #161616;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
+body[data-ui-style="paper"] .hp-box {
+  background: #ffffff;
+  border: 1.5px solid #166534;
+  color: #166534;
+}
+body[data-ui-style="paper"] .hp-box.low {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+body[data-ui-style="paper"] .tabs .tab {
+  color: #57534e;
+}
+body[data-ui-style="paper"] .tabs .tab:hover {
+  color: #161616;
+  background: rgba(0, 0, 0, 0.04);
+}
+body[data-ui-style="paper"] .tabs .tab.on {
+  color: #161616;
+  border-bottom-color: #161616;
+}
+body[data-ui-style="paper"] .f-input,
+body[data-ui-style="paper"] .edit-in,
+body[data-ui-style="paper"] textarea,
+body[data-ui-style="paper"] select {
+  background: #ffffff;
+  border-color: #a8a29e;
+  color: #161616;
+}
+body[data-ui-style="paper"] .theme-section,
+body[data-ui-style="paper"] .theme-style-card,
+body[data-ui-style="paper"] .theme-nav-tab,
+body[data-ui-style="paper"] .theme-color-btn,
+body[data-ui-style="paper"] .theme-preset-btn {
+  background: #faf9f6;
+  border-color: #c9c3b8;
+  color: #161616;
+}
+body[data-ui-style="paper"] .theme-style-card.is-active,
+body[data-ui-style="paper"] .theme-nav-tab.is-active,
+body[data-ui-style="paper"] .theme-color-btn.is-active,
+body[data-ui-style="paper"] .theme-preset-btn.is-active {
+  background: #e8e5dc;
+  border-color: #1f1f1f;
+  color: #161616;
+}
+body[data-ui-style="paper"] .modal-title,
+body[data-ui-style="paper"] .crop-modal-title {
+  color: #161616;
+}
+body[data-ui-style="paper"] .popover,
+body[data-ui-style="paper"] .cc-pop,
+body[data-ui-style="paper"] .json-menu,
+body[data-ui-style="paper"] .custom-select-menu,
+body[data-ui-style="paper"] .roll-toast {
+  background: #ffffff;
+  border-color: #2c2c2c;
+  color: #161616;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
 }
 
 
