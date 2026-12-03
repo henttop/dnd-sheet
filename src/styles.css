@@ -219,7 +219,7 @@ select optgroup {
 .char-card:hover::before{opacity:var(--pill-spotlight-alpha, 0.7)}
 .char-card img,.char-card .ph,.char-card .cc-avatar-wrap,.char-card .cc-body,.char-card .cc-menu{position:relative;z-index:2}
 .char-card .cc-avatar-wrap{display:flex;flex:none}
-.char-card:hover img,.char-card:hover .ph{box-shadow:0 0 14px var(--theme-glow-lg);transform:scale(1.02);transition:all .2s ease}
+.char-card:hover img,.char-card:hover .ph{box-shadow:0 0 14px var(--theme-glow-lg);transform:scale(1.02);transition: transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, opacity .2s ease}
 .char-card img,.char-card .ph{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;
   background:var(--card2);color:var(--dim);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;
   transition:transform .2s ease,box-shadow .2s ease}
@@ -563,7 +563,7 @@ select optgroup {
 .passive:hover .pi{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip-sm{background:var(--card2);border:1px solid var(--border2);border-radius:20px;padding:2px 10px;
-  font-size:11px;font-weight:700;user-select:none;transition:all .15s ease}
+  font-size:11px;font-weight:700;user-select:none;transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease}
 .chip-sm:hover{transform:translateY(-1px);border-color:var(--purple2);box-shadow:0 0 8px var(--theme-glow-sm)}
 .chip-sm.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .mini-label{font-size:9px;font-weight:800;letter-spacing:.5px;color:var(--dim)}
@@ -659,7 +659,7 @@ select optgroup {
 .rt summary{cursor:pointer;font-weight:700}
 .rt .roller-btn{background:linear-gradient(135deg, var(--theme-spotlight-2), var(--theme-spotlight-1));
   border:1px solid var(--theme-soft-border);color:#e0e7ff;border-radius:6px;padding:1px 8px;
-  font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:4px;vertical-align:middle;cursor:pointer;transition:all .15s ease}
+  font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:4px;vertical-align:middle;cursor:pointer;transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease}
 .rt .roller-btn:hover{background:linear-gradient(135deg, var(--theme-spotlight-2), var(--theme-spotlight-1));
   border-color:var(--purple2);color:#fff;box-shadow:0 0 10px var(--theme-glow)}
 .rt .roller-btn:active{transform:scale(.96)}
@@ -748,13 +748,13 @@ select optgroup {
 .sp-row-unknown{background:linear-gradient(90deg,#3b2034,#2c1928);border:1px dashed rgba(250,82,82,.45)}
 .sp-remove-btn{width:32px;height:32px;border-radius:8px;background:rgba(250,82,82,.15);border:1px solid rgba(250,82,82,.4);
   color:var(--red);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;
-  cursor:pointer;flex:none;transition:all .15s ease}
+  cursor:pointer;flex:none;transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease}
 .sp-remove-btn:hover{background:var(--red);color:#fff;border-color:var(--red);transform:scale(1.05)}
 .sp-prep-unknown-banner{background:rgba(250,82,82,.12);border:1px solid rgba(250,82,82,.35);border-radius:8px;
   padding:6px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;
   font-size:12px;font-weight:700;color:var(--red)}
 .sp-prep-clean-btn{background:rgba(250,82,82,.2);border:1px solid var(--red);color:var(--red);border-radius:6px;
-  padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;transition:all .15s ease}
+  padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease}
 .sp-prep-clean-btn:hover{background:var(--red);color:#fff}
 .sp-row-info{display:flex;gap:18px;align-items:center;font-size:11.5px;color:#dbe0f5}
 .sp-info{min-width:42px;text-align:center}
@@ -783,7 +783,7 @@ select optgroup {
 .sp-prep-item.on{background:#262f49}
 .sp-prep-item.on:hover{background:#2e3856}
 .sp-prep-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.sp-prep-cb{width:18px;height:18px;border-radius:4px;border:1.5px solid #414b66;background:#181d2c;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .12s}
+.sp-prep-cb{width:18px;height:18px;border-radius:4px;border:1.5px solid #414b66;background:#181d2c;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition: transform .12s, background-color .12s, border-color .12s, color .12s, box-shadow .12s, opacity .12s}
 .sp-prep-cb.checked{background:#5c7cfa;border-color:#5c7cfa}
 .sp-prep-name{font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-prep-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
@@ -863,7 +863,7 @@ select optgroup {
 .tower-foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;justify-content:center}
 .tower-history-btn{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--dim);
   padding:4px 10px;border-radius:6px;background:var(--card);border:1px solid var(--border2);cursor:pointer;
-  transition:all .12s}
+  transition: transform .12s, background-color .12s, border-color .12s, color .12s, box-shadow .12s, opacity .12s}
 .tower-history-btn:hover{color:var(--text);border-color:var(--purple);background:var(--card2)}
 
 /* Кнопка истории бросков в шапке листа */
@@ -1137,7 +1137,7 @@ select optgroup {
   color:var(--text);padding:5px 8px;font-size:12px;font-family:inherit;font-weight:600;outline:none;box-sizing:border-box}
 .die-pick-input:focus{border-color:var(--purple);box-shadow:0 0 6px var(--theme-glow)}
 .die-pick-act-btn{background:var(--card);border:1px solid var(--border2);border-radius:6px;padding:4px 8px;
-  font-size:11px;font-weight:700;color:var(--text);cursor:pointer;transition:all .15s ease}
+  font-size:11px;font-weight:700;color:var(--text);cursor:pointer;transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .15s ease}
 .die-pick-act-btn:hover{background:var(--card2);border-color:var(--border)}
 .die-pick-act-del{color:var(--red)}
 .die-pick-act-del:hover{background:rgba(250,82,82,.15);border-color:var(--red)}
@@ -1411,14 +1411,14 @@ select optgroup {
 .settings-nav-list{display:flex;flex-direction:column;gap:8px;margin:16px 0}
 .settings-nav-btn{display:flex;align-items:center;justify-content:space-between;width:100%;
   background:transparent;border:1px solid var(--border2);border-radius:8px;padding:12px 14px;
-  color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+  color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition: transform .15s, background-color .15s, border-color .15s, color .15s, box-shadow .15s, opacity .15s}
 .settings-nav-btn:hover{background:var(--card);border-color:var(--accent)}
 .settings-nav-btn .chev{color:var(--dim);font-size:16px}
 
 /* ===== Кнопка поддержки ===== */
 .support-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px auto 6px;
   background:#1a2133;border:1px solid #2d3854;color:#f1f3f5;font-size:13px;font-weight:700;
-  border-radius:9999px;padding:9px 22px;cursor:pointer;transition:all .15s}
+  border-radius:9999px;padding:9px 22px;cursor:pointer;transition: transform .15s, background-color .15s, border-color .15s, color .15s, box-shadow .15s, opacity .15s}
 .support-btn:hover{background:#232d47;border-color:var(--accent);color:#fff}
 
 /* ===== Настройки бросков (Вебхуки / Пресеты) ===== */
@@ -1455,7 +1455,7 @@ select optgroup {
 @media (max-width:480px){.presets-grid{grid-template-columns:1fr}}
 
 .preset-card{background:#151824;border:1px solid #252a3b;border-radius:8px;padding:10px 11px;
-  display:flex;flex-direction:column;gap:8px;transition:all .15s}
+  display:flex;flex-direction:column;gap:8px;transition: transform .15s, background-color .15s, border-color .15s, color .15s, box-shadow .15s, opacity .15s}
 .preset-card.enabled{border-color:#384360}
 .preset-card-top{display:flex;align-items:center;justify-content:space-between}
 .preset-badges{display:flex;align-items:center;gap:6px;overflow:hidden}
@@ -1473,7 +1473,7 @@ select optgroup {
 
 .preset-icon-btn{background:transparent;border:1px solid #272d40;border-radius:5px;
   color:var(--dim);width:28px;height:26px;display:flex;align-items:center;justify-content:center;
-  cursor:pointer;padding:0;transition:all .12s}
+  cursor:pointer;padding:0;transition: transform .12s, background-color .12s, border-color .12s, color .12s, box-shadow .12s, opacity .12s}
 .preset-icon-btn:hover{color:var(--text);border-color:var(--accent)}
 .preset-icon-btn.small{width:22px;height:20px;border:none}
 .preset-icon-btn.del{color:var(--red);opacity:.7}
@@ -1481,7 +1481,7 @@ select optgroup {
 
 .preset-test-btn{flex:1;background:transparent;border:1px solid #272d40;border-radius:5px;
   color:var(--text);font-size:11px;font-weight:700;height:26px;cursor:pointer;padding:0 8px;
-  display:flex;align-items:center;justify-content:center;transition:all .12s}
+  display:flex;align-items:center;justify-content:center;transition: transform .12s, background-color .12s, border-color .12s, color .12s, box-shadow .12s, opacity .12s}
 .preset-test-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(88,101,242,.15);color:#fff}
 .preset-test-btn:disabled{opacity:.5;cursor:default}
 
@@ -1510,7 +1510,7 @@ select optgroup {
 .history-filters{display:flex;gap:6px;flex-wrap:wrap}
 .hf-btn{background:var(--card);border:1px solid var(--border2);border-radius:6px;padding:4px 10px;
   font-size:12px;font-weight:700;color:var(--dim);cursor:pointer;display:inline-flex;align-items:center;
-  gap:5px;transition:all .12s}
+  gap:5px;transition: transform .12s, background-color .12s, border-color .12s, color .12s, box-shadow .12s, opacity .12s}
 .hf-btn span{font-size:10px;opacity:.7}
 .hf-btn:hover{border-color:var(--accent);color:var(--text)}
 .hf-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -1556,7 +1556,7 @@ select optgroup {
 
 .hc-reroll-btn{display:inline-flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--border2);
   border-radius:5px;padding:3px 7px;font-size:11px;font-weight:700;color:var(--dim);cursor:pointer;
-  transition:all .12s}
+  transition: transform .12s, background-color .12s, border-color .12s, color .12s, box-shadow .12s, opacity .12s}
 .hc-reroll-btn:hover{color:#fff;border-color:var(--accent);background:var(--accent)}
 
 /* ===== Выпадающее меню автодополнения переменных [STR] ===== */
@@ -1567,7 +1567,7 @@ select optgroup {
   padding:4px 8px 6px;border-bottom:1px solid var(--border)}
 .var-suggest-list{max-height:220px;overflow-y:auto;padding:4px 0}
 .var-suggest-item{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;
-  border-radius:6px;cursor:pointer;transition:all .12s ease;user-select:none}
+  border-radius:6px;cursor:pointer;transition: transform .12s ease, background-color .12s ease, border-color .12s ease, color .12s ease, box-shadow .12s ease, opacity .12s ease;user-select:none}
 .var-suggest-item:hover,.var-suggest-item.is-active{background:linear-gradient(135deg,var(--theme-spotlight-2),var(--theme-spotlight-1));
   border-left:2px solid var(--purple2)}
 .var-suggest-main{display:flex;align-items:center;gap:8px}
@@ -1699,7 +1699,7 @@ body.darker-bg .modal {
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 6px;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .theme-modal .modal-x:hover {
@@ -1752,7 +1752,7 @@ body.darker-bg .modal {
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 4px 14px var(--theme-glow);
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
 }
 
 .btn-done:hover {
@@ -1770,7 +1770,7 @@ body.darker-bg .modal {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .theme-btn-reset:hover {
@@ -1807,7 +1807,7 @@ body.darker-bg .modal {
   font-weight: 700;
   color: var(--dim);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   white-space: nowrap;
 }
 
@@ -1890,7 +1890,7 @@ body.darker-bg .modal {
   font-size: 11.5px;
   font-weight: 600;
   color: var(--text);
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   text-align: left;
 }
 .theme-color-btn:hover {
@@ -1943,7 +1943,7 @@ body.darker-bg .modal {
   font-weight: 600;
   color: var(--dim);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   text-align: center;
 }
 .theme-preset-btn:hover {

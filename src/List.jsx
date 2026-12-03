@@ -42,15 +42,19 @@ export default function List({ open }) {
   };
   const doExport = () => {
     const blob = new Blob([exportCharacters()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "Мои персонажи — D&D.json"; a.click();
+    a.href = url; a.download = "Мои персонажи — D&D.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const exportOne = (i) => {
     const c = characters[i];
     const blob = new Blob([JSON.stringify({ ...c, data: JSON.stringify(c.data) }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = `${c.data.name?.value || "Безымянный персонаж"}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const createNew = () => {
     addCharacter(blankCharacter());
@@ -155,9 +159,9 @@ export default function List({ open }) {
   );
 }
 
-export function Avatar({ c, cls = "" }) {
+export const Avatar = React.memo(function Avatar({ c, cls = "" }) {
   const url = c.data.avatar?.jpeg || c.data.avatar?.png || c.data.avatar?.webp || null;
-  if (url) return <img className={cls} src={url} alt="" onError={e => { e.target.style.display = "none"; }} />;
+  if (url) return <img className={cls} src={url} alt="" decoding="async" onError={e => { e.target.style.display = "none"; }} />;
   const letter = (c.data.name?.value || "").trim()[0];
   if (letter) return <div className={"ph " + cls}>{letter}</div>;
   return (
@@ -167,7 +171,7 @@ export function Avatar({ c, cls = "" }) {
       </svg>
     </div>
   );
-}
+});
 
 export function raceClass(c) {
   const i = c.data.info || {};

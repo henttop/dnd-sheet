@@ -18,6 +18,28 @@ const CLASS_RU = {
   sorcerer: "чародей", warlock: "колдун", wizard: "волшебник",
 };
 const SLOT_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const COLLATOR_RU = new Intl.Collator("ru");
+
+let cachedPrepPool = null;
+let cachedPrepLevels = null;
+function getPrepPool() {
+  if (!cachedPrepPool) {
+    const all = [...SPELL_BY_ID.values(), ...SPELL_BY_SLUG.values()];
+    const uniq = new Map();
+    for (const s of all) {
+      if (s && s.id && !uniq.has(s.id)) uniq.set(s.id, s);
+    }
+    cachedPrepPool = [...uniq.values()]
+      .map(s => ({
+        ...s,
+        _searchName: (s.name || "").toLowerCase(),
+        _matchKeys: [s.id, s.slug, ...(s.aliases || [])].filter(Boolean).map(x => String(x).toLowerCase()),
+      }))
+      .sort((a, b) => a.level - b.level || COLLATOR_RU.compare(a.name, b.name));
+    cachedPrepLevels = [...new Set(cachedPrepPool.map(s => s.level))].sort((a, b) => a - b);
+  }
+  return { pool: cachedPrepPool, levels: cachedPrepLevels };
+}
 
 /* ================= Вкладка «Заклинания» ================= */
 export default function SpellsTab({ c, onSave, ui = {} }) {
@@ -56,7 +78,7 @@ export default function SpellsTab({ c, onSave, ui = {} }) {
     return [...set].sort((a, b) => a - b);
   }, [spells]);
 
-  const shown = spells.filter(s => {
+  const shown = useMemo(() => spells.filter(s => {
     if (castLevel !== null && s.level !== "?" && s.level > castLevel) return false;
     if (filter === "save") { if (s.mode !== "save") return false; }
     else if (filter === "attack") { if (s.mode !== "attack") return false; }
@@ -64,16 +86,19 @@ export default function SpellsTab({ c, onSave, ui = {} }) {
     else if (filter === "other") { if (s.level !== "?") return false; }
     else if (filter !== "all" && String(s.level) !== String(filter)) return false;
     return spellMatches(s, filters);
-  });
+  }), [spells, castLevel, filter, filters]);
 
-  const groups = [];
-  for (const lv of levels) {
-    const list = shown.filter(s => s.level === lv);
-    if (!list.length) continue;
-    groups.push({ lv, list, title: lv === 0 ? "Заговоры" : `${lv}-й уровень` });
-  }
-  const others = shown.filter(s => s.level === "?");
-  if (others.length) groups.push({ lv: "?", list: others, title: "Прочее" });
+  const groups = useMemo(() => {
+    const res = [];
+    for (const lv of levels) {
+      const list = shown.filter(s => s.level === lv);
+      if (!list.length) continue;
+      res.push({ lv, list, title: lv === 0 ? "Заговоры" : `${lv}-й уровень` });
+    }
+    const others = shown.filter(s => s.level === "?");
+    if (others.length) res.push({ lv: "?", list: others, title: "Прочее" });
+    return res;
+  }, [shown, levels]);
 
   const isPrepared = (spell) => {
     if (!spell) return false;
@@ -721,12 +746,9 @@ function PrepareModal({ c, onSave, onClose }) {
   // по умолчанию — класс персонажа, но можно выбрать любые
   const [filters, setFilters] = useState(() => ({ ...emptyFilters(), classes: clsKey ? [clsKey] : [] }));
 
-  const pool = useMemo(() => {
-    const all = [...SPELL_BY_ID.values(), ...SPELL_BY_SLUG.values()];
-    const uniq = new Map();
-    for (const s of all) if (s.id) uniq.set(s.id, s);
-    return [...uniq.values()];
-  }, []);
+  const { pool, levels } = useMemo(() => getPrepPool(), []);
+
+  const preparedSet = useMemo(() => new Set(prepList.map(p => String(p).toLowerCase())), [prepList]);
 
   // Неизвестные ID, которые сохранены в персонаже, но отсутствуют в справочнике
   const unknownIds = useMemo(() => {
@@ -743,11 +765,14 @@ function PrepareModal({ c, onSave, onClose }) {
     onSave();
   };
 
-  const list = pool.filter(s => {
-    if (lv !== "all" && String(s.level) !== lv) return false;
-    if (q && !s.name.toLowerCase().includes(q.toLowerCase())) return false;
-    return spellMatches(s, filters);
-  }).sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, "ru"));
+  const list = useMemo(() => {
+    const qLower = q.trim().toLowerCase();
+    return pool.filter(s => {
+      if (lv !== "all" && String(s.level) !== lv) return false;
+      if (qLower && !s._searchName.includes(qLower)) return false;
+      return spellMatches(s, filters);
+    });
+  }, [pool, lv, q, filters]);
 
   const toggle = (id) => {
     c.spells ||= {};
@@ -770,8 +795,6 @@ function PrepareModal({ c, onSave, onClose }) {
     setPrepList([...arr]);
     onSave();
   };
-
-  const levels = [...new Set(pool.map(s => s.level))].sort((a, b) => a - b);
 
   return (
     <div className="modal-back" onMouseDown={onClose}>
@@ -824,8 +847,7 @@ function PrepareModal({ c, onSave, onClose }) {
             </div>
           ))}
           {list.map(s => {
-            const matchKeys = [s.id, s.slug, ...(s.aliases || [])].filter(Boolean).map(x => String(x).toLowerCase());
-            const isPrep = prepList.some(p => matchKeys.includes(String(p).toLowerCase()));
+            const isPrep = s._matchKeys.some(k => preparedSet.has(k));
             return (
               <div
                 key={s.id}

@@ -31,10 +31,8 @@ export const SPELL_BY_ID = new Map();
 
 function registerSpellId(key, spell) {
   if (!key) return;
-  const k = String(key).trim();
-  SPELL_BY_ID.set(k, spell);
-  SPELL_BY_ID.set(k.toLowerCase(), spell);
-  SPELL_BY_ID.set(k.toUpperCase(), spell);
+  const k = String(key).trim().toLowerCase();
+  if (k) SPELL_BY_ID.set(k, spell);
 }
 
 SPELLS.forEach(s => {
@@ -57,14 +55,14 @@ const origHas = SPELL_BY_ID.has.bind(SPELL_BY_ID);
 
 SPELL_BY_ID.get = function(key) {
   if (!key) return undefined;
-  const k = String(key).trim();
-  return origGet(k) || origGet(k.toLowerCase()) || origGet(k.toUpperCase()) || SPELL_BY_SLUG.get(LSS_2024_ALIASES[k.toLowerCase()]);
+  const k = String(key).trim().toLowerCase();
+  return origGet(k) || SPELL_BY_SLUG.get(LSS_2024_ALIASES[k]);
 };
 
 SPELL_BY_ID.has = function(key) {
   if (!key) return false;
-  const k = String(key).trim();
-  return origHas(k) || origHas(k.toLowerCase()) || origHas(k.toUpperCase()) || Boolean(LSS_2024_ALIASES[k.toLowerCase()]);
+  const k = String(key).trim().toLowerCase();
+  return origHas(k) || Boolean(LSS_2024_ALIASES[k]);
 };
 
 const LS_KEY = "dnd-sheet-v4";
@@ -100,10 +98,30 @@ function load() {
   return charactersRaw.map(unpack);
 }
 
-export function save() {
+let saveTimer = null;
+
+export function flushSave() {
+  if (saveTimer) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+  }
   try {
-    localStorage.setItem(LS_KEY, JSON.stringify(characters.map(c => ({ ...c, data: c.data }))));
+    localStorage.setItem(LS_KEY, JSON.stringify(characters));
   } catch (e) { console.warn("save failed", e); }
+}
+
+export function save(immediate = false) {
+  if (immediate) {
+    flushSave();
+    return;
+  }
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 150);
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => { if (saveTimer) flushSave(); });
+  window.addEventListener("beforeunload", () => { if (saveTimer) flushSave(); });
 }
 
 export function reset() {
@@ -133,7 +151,7 @@ export function importCharacters(input) {
     if (idx >= 0) { characters[idx] = c; replaced++; }
     else { characters.push(c); added++; }
   }
-  save();
+  save(true);
   return { added, replaced, total: characters.length };
 }
 
@@ -232,19 +250,19 @@ export function blankCharacter() {
 
 export function addCharacter(c) {
   characters.push(c);
-  save();
+  save(true);
   return characters.length - 1;
 }
 
 export function removeCharacter(i) {
   characters.splice(i, 1);
-  save();
+  save(true);
 }
 
 export function duplicateCharacter(i) {
   const copy = JSON.parse(JSON.stringify(characters[i]));
   copy.data.name.value = (copy.data.name.value || "Безымянный персонаж") + " (копия)";
   characters.splice(i + 1, 0, copy);
-  save();
+  save(true);
   return i + 1;
 }

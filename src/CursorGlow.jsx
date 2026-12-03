@@ -162,12 +162,35 @@ export default function CursorGlow() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
-    let dpr = window.devicePixelRatio || 1;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let cssW = window.innerWidth;
     let cssH = window.innerHeight;
 
+    // Кэш предрендеренного радиального градиента для быстрого drawImage вместо пересчёта градиента каждый кадр
+    let glowSprite = null;
+    let spriteKey = "";
+    const getGlowSprite = (activeColors, radius) => {
+      const key = `${activeColors.id}:${radius}`;
+      if (glowSprite && spriteKey === key) return glowSprite;
+      const size = radius * 2;
+      const off = document.createElement("canvas");
+      off.width = size;
+      off.height = size;
+      const octx = off.getContext("2d");
+      const grad = octx.createRadialGradient(radius, radius, 0, radius, radius, radius);
+      grad.addColorStop(0, activeColors.glow0);
+      grad.addColorStop(0.4, activeColors.glow1);
+      grad.addColorStop(0.8, activeColors.glow2);
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, size, size);
+      glowSprite = off;
+      spriteKey = key;
+      return off;
+    };
+
     const setupCanvas = () => {
-      dpr = window.devicePixelRatio || 1;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       cssW = window.innerWidth;
       cssH = window.innerHeight;
       canvas.width = Math.floor(cssW * dpr);
@@ -181,11 +204,43 @@ export default function CursorGlow() {
 
     const onResize = () => {
       setupCanvas();
+      lastPill = null;
       startLoop();
     };
     window.addEventListener("resize", onResize);
 
+    const PILL_SELECTOR = ".skill-row, .stat-roll .roll-btn, .passive, .subvital, .char-card, .charbar, .cond-box, .hp-box, .tab, .vital, .lvl-chip, .gold-pill, .panel, .att-table tbody tr, .sp-item, .feat-item, .inv-row, .wpn-card, .pill-hover";
+    let pendingPillTarget = null;
+    let pendingPointerX = -1000;
+    let pendingPointerY = -1000;
+    let lastPill = null;
+    let lastPillRect = null;
+    let spotlightDirty = false;
+
+    const updatePillSpotlight = () => {
+      if (!spotlightDirty) return;
+      spotlightDirty = false;
+      const currentUi = uiRef.current;
+      if (currentUi.pillHover === false || currentUi.pillSpotlight === false || !pendingPillTarget) return;
+      const pill = pendingPillTarget.closest?.(PILL_SELECTOR);
+      if (!pill) {
+        lastPill = null;
+        lastPillRect = null;
+        return;
+      }
+      if (pill !== lastPill || !lastPillRect) {
+        lastPill = pill;
+        lastPillRect = pill.getBoundingClientRect();
+      }
+      pill.style.setProperty("--mx", `${(pendingPointerX - lastPillRect.left).toFixed(1)}px`);
+      pill.style.setProperty("--my", `${(pendingPointerY - lastPillRect.top).toFixed(1)}px`);
+    };
+
+    const onScroll = () => { lastPillRect = null; };
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+
     const render = () => {
+      updatePillSpotlight();
       ctx.clearRect(0, 0, cssW, cssH);
 
       const currentUi = uiRef.current;
@@ -206,68 +261,69 @@ export default function CursorGlow() {
       const py = curPos.current.y;
 
       if (isInside.current && px > -radius && px < cssW + radius && py > -radius && py < cssH + radius) {
-        // 1. Мягкое радиальное фоновое свечение
-        const grad = ctx.createRadialGradient(px, py, 0, px, py, radius);
-        grad.addColorStop(0, activeColors.glow0);
-        grad.addColorStop(0.4, activeColors.glow1);
-        grad.addColorStop(0.8, activeColors.glow2);
-        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        // 1. Предрендеренное мягкое радиальное свечение (без пересоздания градиента)
+        const sprite = getGlowSprite(activeColors, radius);
+        ctx.drawImage(sprite, px - radius, py - radius);
 
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(px, py, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 2. Интерактивная точечная сетка (Dot Matrix Grid) с регулируемым шагом и затемнёнными точками
+        // 2. Интерактивная точечная сетка (без дорогого shadowBlur на каждую точку)
         if (currentUi.cursorDotGrid !== false) {
           const gridSize = Math.max(14, Math.min(60, Number(currentUi.cursorDotSpacing) || 28));
           const minX = Math.max(0, Math.floor((px - radius) / gridSize) * gridSize);
           const maxX = Math.min(cssW, Math.ceil((px + radius) / gridSize) * gridSize);
           const minY = Math.max(0, Math.floor((py - radius) / gridSize) * gridSize);
           const maxY = Math.min(cssH, Math.ceil((py + radius) / gridSize) * gridSize);
+          const radiusSq = radius * radius;
+          const [br, bg, bb] = activeColors.dotBase;
+          const [cr, cg, cb] = activeColors.dotCenter;
 
           for (let x = minX; x <= maxX; x += gridSize) {
+            const xdx = x - px;
+            const xdxSq = xdx * xdx;
             for (let y = minY; y <= maxY; y += gridSize) {
-              const dist = Math.hypot(x - px, y - py);
-              if (dist <= radius) {
-                const factor = 1 - dist / radius; // 1 у курсора, 0 на границе
-                // Тёмные, деликатные фоновые точки (не слепят глаза и не отвлекают от чтения листа)
-                const alpha = 0.14 + Math.pow(factor, 1.4) * 0.46; // макс ~0.60
-                const dotR = 1.0 + factor * 1.1 + Math.pow(factor, 2.2) * 1.2; // аккуратный радиус 1.0 - 3.3px
+              const ydy = y - py;
+              const distSq = xdxSq + ydy * ydy;
+              if (distSq <= radiusSq) {
+                const dist = Math.sqrt(distSq);
+                const factor = 1 - dist / radius;
+                const alpha = 0.14 + Math.pow(factor, 1.4) * 0.46;
+                const dotR = 1.0 + factor * 1.1 + Math.pow(factor, 2.2) * 1.2;
 
-                const [r, g, b] = factor > 0.65 ? activeColors.dotCenter : activeColors.dotBase;
-                ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+                const isCenter = factor > 0.65;
+                const r = isCenter ? cr : br;
+                const g = isCenter ? cg : bg;
+                const b = isCenter ? cb : bb;
 
-                if (factor > 0.45) {
-                  ctx.shadowBlur = (factor - 0.4) * 5;
-                  ctx.shadowColor = activeColors.ring;
-                } else {
-                  ctx.shadowBlur = 0;
+                if (factor > 0.55) {
+                  ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.28).toFixed(3)})`;
+                  ctx.beginPath();
+                  ctx.arc(x, y, dotR + 2.2, 0, Math.PI * 2);
+                  ctx.fill();
                 }
 
+                ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
                 ctx.beginPath();
                 ctx.arc(x, y, dotR, 0, Math.PI * 2);
                 ctx.fill();
               }
             }
           }
-          ctx.shadowBlur = 0;
         }
 
         // 3. Центральное световое ядро (опциональная точка на острие курсора)
         if (currentUi.cursorCenterDot) {
+          ctx.fillStyle = activeColors.ring;
+          ctx.beginPath();
+          ctx.arc(px, py, 7, 0, Math.PI * 2);
+          ctx.fill();
           ctx.fillStyle = activeColors.core;
-          ctx.shadowColor = activeColors.core;
-          ctx.shadowBlur = 12;
           ctx.beginPath();
           ctx.arc(px, py, 4, 0, Math.PI * 2);
           ctx.fill();
-          ctx.shadowBlur = 0;
         }
       }
 
       // Цикл засыпает при полной неподвижности мыши (0% CPU в простое)
-      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1 || spotlightDirty) {
         animFrameId.current = requestAnimationFrame(render);
       } else {
         isRunning.current = false;
@@ -283,36 +339,32 @@ export default function CursorGlow() {
 
     startLoopRef.current = startLoop;
 
-    const onMouseMove = (e) => {
-      targetPos.current = { x: e.clientX, y: e.clientY };
+    const onPointerMove = (e) => {
+      targetPos.current.x = e.clientX;
+      targetPos.current.y = e.clientY;
       isInside.current = true;
+      pendingPillTarget = e.target;
+      pendingPointerX = e.clientX;
+      pendingPointerY = e.clientY;
+      spotlightDirty = true;
       startLoop();
-
-      // Динамический эффект светового пятна (spotlight) при вождении курсора по плашкам и карточкам
-      if (uiRef.current.pillHover !== false && uiRef.current.pillSpotlight !== false) {
-        const pill = e.target.closest?.(
-          ".skill-row, .stat-roll .roll-btn, .passive, .subvital, .char-card, .charbar, .cond-box, .hp-box, .tab, .vital, .lvl-chip, .gold-pill, .panel, .att-table tbody tr, .sp-item, .feat-item, .inv-row, .wpn-card, .pill-hover"
-        );
-        if (pill) {
-          const rect = pill.getBoundingClientRect();
-          pill.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
-          pill.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
-        }
-      }
     };
 
     const onMouseEnter = (e) => {
-      targetPos.current = { x: e.clientX, y: e.clientY };
+      targetPos.current.x = e.clientX;
+      targetPos.current.y = e.clientY;
       isInside.current = true;
       startLoop();
     };
 
     const onMouseLeave = () => {
       isInside.current = false;
+      lastPill = null;
+      lastPillRect = null;
       startLoop();
     };
 
-    const onMouseDown = (e) => {
+    const onPointerDown = (e) => {
       if (uiRef.current.cursorRipple === false) return;
       const ripId = Date.now() + Math.random();
       setRipples((prev) => [...prev.slice(-4), { id: ripId, x: e.clientX, y: e.clientY }]);
@@ -321,23 +373,20 @@ export default function CursorGlow() {
       }, 650);
     };
 
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
-    window.addEventListener("pointermove", onMouseMove, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("mouseenter", onMouseEnter);
     document.addEventListener("mouseleave", onMouseLeave);
-    window.addEventListener("mousedown", onMouseDown, { capture: true, passive: true });
-    window.addEventListener("pointerdown", onMouseDown, { capture: true, passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { capture: true, passive: true });
 
     startLoop();
 
     return () => {
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("pointermove", onMouseMove);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseenter", onMouseEnter);
       document.removeEventListener("mouseleave", onMouseLeave);
-      window.removeEventListener("mousedown", onMouseDown, { capture: true });
-      window.removeEventListener("pointerdown", onMouseDown, { capture: true });
+      window.removeEventListener("pointerdown", onPointerDown, { capture: true });
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
       isRunning.current = false;
     };

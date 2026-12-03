@@ -2,7 +2,7 @@ import React, { useState, useRef } from "react";
 import ReactCrop, { centerCrop, makeAspectCrop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 
-const OUT_SIZE = 512; // Размер выходного квадратного аватара
+const OUT_SIZE = 256; // Оптимальный размер квадратного аватара для экономии памяти и localStorage
 
 export default function ImageCropper({ src, onApply, onClose }) {
   const [crop, setCrop] = useState();
@@ -61,7 +61,10 @@ export default function ImageCropper({ src, onApply, onClose }) {
         OUT_SIZE,
         OUT_SIZE
       );
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      let dataUrl = canvas.toDataURL("image/webp", 0.85);
+      if (!dataUrl || !dataUrl.startsWith("data:image/webp")) {
+        dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      }
       onApply(dataUrl, {
         x: pixelX,
         y: pixelY,
