@@ -15,6 +15,7 @@ import HealthModal from "./HealthModal.jsx";
 import CoinsModal, { CoinBadge } from "./CoinsModal.jsx";
 import { getRollHistory, subscribeRollHistory } from "./rollHistory.js";
 import { HistoryIcon } from "./RollHistoryModal.jsx";
+import ShareModal from "./ShareModal.jsx";
 import {
   SKILLS, STAT_NAMES, XP, CONDITIONS_RU, SIZES, TABS,
   hp, profOf, coinsTotal, statMod, skillProf, skillCustom, skillBonus,
@@ -23,15 +24,16 @@ import {
 import { signed, parseNum, esc, evalStat } from "./dice.js";
 import { FormulaInput, SuggestDropdown, getVariableList, filterVariables } from "./FormulaSuggest.jsx";
 
-export default function Sheet({ idx, back, fresh, onFreshDone }) {
-  const c = characters[idx];
+export default function Sheet({ idx, sharedChar = null, readOnly = false, back, fresh, onFreshDone, onSaveCopy }) {
+  const c = sharedChar || characters[idx];
   const [tab, setTab] = useState("attacks");
   const [ver, setVer] = useState(0);
   const [ui, setUiState] = useState(getUi());
   const [showSettings, setShowSettings] = useState(false);
   const [showPortrait, setShowPortrait] = useState(false);
+  const [showShare, setShowShare] = useState(false);
   const [historyCount, setHistoryCount] = useState(() => getRollHistory().length);
-  const rerender = () => { save(); setVer(x => x + 1); };
+  const rerender = () => { if (!readOnly) save(); setVer(x => x + 1); };
   const patchUi = (p) => setUiState(setUi(p));
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export default function Sheet({ idx, back, fresh, onFreshDone }) {
   const tabs = ui.showFeatures === false ? TABS.filter(t => t.id !== "abilities") : TABS;
 
   return (
-    <div className="sheet-wrap">
+    <div className={"sheet-wrap" + (readOnly ? " is-readonly" : "")}>
       {fresh ? <CreateModal onClose={onFreshDone} /> : null}
       {showSettings ? (
         <SettingsDrawer c={c} onSave={rerender} onClose={() => setShowSettings(false)}
@@ -54,10 +56,36 @@ export default function Sheet({ idx, back, fresh, onFreshDone }) {
           ui={ui} setUi={patchUi} />
       ) : null}
       {showPortrait ? <PortraitDrawer c={c} onSave={rerender} onClose={() => setShowPortrait(false)} /> : null}
+      {showShare ? <ShareModal char={c} onClose={() => setShowShare(false)} /> : null}
       <div className="topbar">
         <div className="logo">D&D 5E</div>
         <div className="nav"><span onClick={back}>← Мои персонажи</span></div>
+        {readOnly ? (
+          <div className="readonly-banner">
+            <span>👁 Публичный просмотр</span>
+            {onSaveCopy ? (
+              <button
+                type="button"
+                className="readonly-save-btn"
+                onClick={() => onSaveCopy(JSON.parse(JSON.stringify(c)))}
+              >
+                💾 Сохранить к себе
+              </button>
+            ) : null}
+          </div>
+        ) : null}
         <div className="spacer" />
+        {!readOnly ? (
+          <button
+            type="button"
+            className="top-history-btn"
+            onClick={() => setShowShare(true)}
+            title="Создать публичную ссылку для просмотра персонажа"
+          >
+            <span>🔗</span>
+            <span>Поделиться</span>
+          </button>
+        ) : null}
         <button
           type="button"
           className="top-history-btn"

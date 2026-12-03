@@ -2,11 +2,13 @@ import React, { useState, useEffect } from "react";
 import { characters, importCharacters, exportCharacters, blankCharacter, addCharacter, removeCharacter, duplicateCharacter } from "./store.js";
 import { hp } from "./helpers.js";
 import { toast } from "./toast.jsx";
+import ShareModal from "./ShareModal.jsx";
 
 export default function List({ open }) {
   const [menu, setMenu] = useState(false);
   const [drag, setDrag] = useState(false);
   const [cardMenu, setCardMenu] = useState(null);
+  const [shareIdx, setShareIdx] = useState(null);
   const [, force] = useState(0);
   const rerender = () => force(x => x + 1);
 
@@ -122,6 +124,7 @@ export default function List({ open }) {
               >⋯</div>
               {isMenuOpen ? (
                 <div className="cc-pop" onClick={e => e.stopPropagation()}>
+                  <button onClick={() => { setShareIdx(i); setCardMenu(null); }}>Поделиться ссылкой</button>
                   <button onClick={() => { duplicateCharacter(i); setCardMenu(null); rerender(); }}>Копировать</button>
                   <button onClick={() => { exportOne(i); setCardMenu(null); }}>Скачать .json</button>
                   <button className="ctx-item danger" onClick={() => { setDelIdx(i); setCardMenu(null); }}>Удалить</button>
@@ -155,6 +158,9 @@ export default function List({ open }) {
           </div>
         </div>
       ) : null}
+      {shareIdx != null && characters[shareIdx] ? (
+        <ShareModal char={characters[shareIdx]} onClose={() => setShareIdx(null)} />
+      ) : null}
     </div>
   );
 }
@@ -169,6 +175,9 @@ export const Avatar = React.memo(function Avatar({ c, cls = "" }) {
       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
         <path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z" />
       </svg>
+      {shareIdx != null && characters[shareIdx] ? (
+        <ShareModal char={characters[shareIdx]} onClose={() => setShareIdx(null)} />
+      ) : null}
     </div>
   );
 });

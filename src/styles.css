@@ -2950,6 +2950,58 @@ body[data-ui-style="noslop"] .tabs .tab.on {
   box-shadow: none;
 }
 
+/* ===== Публичные ссылки (ShareModal + режим просмотра) ===== */
+.share-modal {
+  max-width: 480px;
+  width: 92vw;
+}
+.share-char-sub {
+  font-size: 12.5px;
+  color: var(--dim);
+  line-height: 1.4;
+}
+.share-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.share-input {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+.readonly-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--theme-soft-bg2);
+  border: 1px solid var(--theme-soft-border2);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.readonly-save-btn {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.readonly-save-btn:hover {
+  filter: brightness(1.12);
+}
+.sheet-wrap.is-readonly .edit-toggle,
+.sheet-wrap.is-readonly .att-tools,
+.sheet-wrap.is-readonly .sp-remove-btn,
+.sheet-wrap.is-readonly .ed-sp-unwrap,
+.sheet-wrap.is-readonly .ed-sp-trash {
+  display: none !important;
+}
+
 
 
 
