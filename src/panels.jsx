@@ -9,7 +9,7 @@ import { ThemeSettingsContent } from "./ThemeModal.jsx";
 import CustomSelect from "./CustomSelect.jsx";
 
 /* ================= Меню под аватаром (как на сайте) ================= */
-export function AvatarMenu({ c, onSave, onSettings, onPortrait }) {
+export function AvatarMenu({ c, onSave, onSettings, onPortrait, onShare }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -28,7 +28,7 @@ export function AvatarMenu({ c, onSave, onSettings, onPortrait }) {
   const items = [
     { icon: <GearIcon />, label: "Настройки", onClick: () => { setOpen(false); onSettings(); } },
     { icon: <UserIcon />, label: "Сменить портрет", onClick: () => { setOpen(false); onPortrait(); } },
-    { icon: <ShareIcon />, label: "Поделиться", disabled: true },
+    { icon: <ShareIcon />, label: "Поделиться", onClick: () => { setOpen(false); onShare?.(); } },
     { icon: <RoomIcon />, label: "Комната", disabled: true },
     { icon: <DocIcon />, label: "Классический лист", disabled: true },
     { icon: <WandIcon />, label: "Гримур", disabled: true },

@@ -75,17 +75,6 @@ export default function Sheet({ idx, sharedChar = null, readOnly = false, back, 
           </div>
         ) : null}
         <div className="spacer" />
-        {!readOnly ? (
-          <button
-            type="button"
-            className="top-history-btn"
-            onClick={() => setShowShare(true)}
-            title="Создать публичную ссылку для просмотра персонажа"
-          >
-            <span>🔗</span>
-            <span>Поделиться</span>
-          </button>
-        ) : null}
         <button
           type="button"
           className="top-history-btn"
@@ -107,7 +96,7 @@ export default function Sheet({ idx, sharedChar = null, readOnly = false, back, 
         </button>
         <GoldPill c={c} onSave={rerender} />
       </div>
-      <CharBar c={c} onSave={rerender} onSettings={() => setShowSettings(true)} onPortrait={() => setShowPortrait(true)} />
+      <CharBar c={c} onSave={rerender} onSettings={() => setShowSettings(true)} onPortrait={() => setShowPortrait(true)} onShare={() => setShowShare(true)} />
       <SubVitals c={c} onSave={rerender} />
       <div className="sheet-cols">
         <div className="stats-grid">
@@ -148,7 +137,7 @@ export default function Sheet({ idx, sharedChar = null, readOnly = false, back, 
 }
 
 /* ================= Шапка ================= */
-function CharBar({ c, onSave, onSettings, onPortrait }) {
+function CharBar({ c, onSave, onSettings, onPortrait, onShare }) {
   const d = c.data, v = d.vitality ||= {};
   const lvl = levelOf(c);
   const xpPrev = XP[Math.min(lvl, 20)], xpNext = XP[Math.min(lvl + 1, 20)];
@@ -157,7 +146,7 @@ function CharBar({ c, onSave, onSettings, onPortrait }) {
 
   return (
     <div className="charbar">
-      <AvatarMenu c={c} onSave={onSave} onSettings={onSettings} onPortrait={onPortrait} />
+      <AvatarMenu c={c} onSave={onSave} onSettings={onSettings} onPortrait={onPortrait} onShare={onShare} />
       <div className="cb-main">
         <div className="cb-name"><Editable value={d.name?.value || ""} onSave={x => { d.name.value = x; onSave(); }} width={180} /></div>
         <div className="cb-sub">
