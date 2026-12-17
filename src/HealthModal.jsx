@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { hp, statMod } from "./helpers.js";
 import { toast } from "./toast.jsx";
 
@@ -111,7 +112,7 @@ export default function HealthModal({ c, onSave, onClose }) {
 
   const shown = digits === "" ? "" : (sign < 0 ? "−" : "") + digits;
 
-  return (
+  return createPortal(
     <div className="hp-modal-back" onMouseDown={onClose}>
       <div className="hp-modal" onMouseDown={e => e.stopPropagation()}>
         <button className="modal__close hp-modal__close" type="button" onClick={onClose}>×</button>
@@ -222,6 +223,7 @@ export default function HealthModal({ c, onSave, onClose }) {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

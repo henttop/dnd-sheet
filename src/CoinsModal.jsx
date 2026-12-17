@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { coinsTotal } from "./helpers.js";
 import { toast } from "./toast.jsx";
 
@@ -217,7 +218,7 @@ export default function CoinsModal({ c, onSave, onClose }) {
     return `=${+val.toFixed(2)}`;
   };
 
-  return (
+  return createPortal(
     <div className="hp-modal-back" onMouseDown={onClose}>
       <div className="hp-modal calc-coins-modal" onMouseDown={e => e.stopPropagation()}>
         <button
@@ -395,6 +396,7 @@ export default function CoinsModal({ c, onSave, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
