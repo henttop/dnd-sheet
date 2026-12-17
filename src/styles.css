@@ -1317,6 +1317,13 @@ body[data-ui-style="paper"] .res-chip__note-wrap:hover .res-chip__note-ic{backgr
 .calculator__main{flex:0 1 319px;display:flex;gap:8px;min-width:0}
 .calculator__row-top .calculator__main{flex:0 1 360px}
 .calculator__sub{width:50px;flex:none}
+.hp-calc .calculator__row{gap:16px;align-items:center}
+.hp-calc .calculator__sub{margin-left:auto}
+.hp-calc .hp-potion-sub{width:auto;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.hp-potion-label{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;cursor:pointer;user-select:none;text-align:right}
+.hp-potion-label b{font-size:12px;font-weight:700;color:rgba(255,255,255,.88)}
+.hp-potion-label small{font-size:10.5px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.hp-potion-label:hover b{color:#fff}
 .calc-input__wrapper{flex:1}
 .calc-input{width:100%;height:51px;background:transparent;color:rgba(255,255,255,.9);
   border:1px solid #606b85;border-radius:3px;font-size:24px;padding:0 12px;outline:none}

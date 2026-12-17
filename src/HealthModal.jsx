@@ -31,10 +31,10 @@ const FlaskIcon = () => (
 
 /* Зелья лечения — как на dnd.su (5e24): 4 ступени */
 const POTIONS = [
-  { name: "Зелье лечения", n: 2, f: 4, c: 2 },
-  { name: "Зелье большого лечения", n: 4, f: 4, c: 4 },
-  { name: "Зелье отличного лечения", n: 8, f: 4, c: 8 },
-  { name: "Зелье превосходного лечения", n: 10, f: 4, c: 20 },
+  { name: "Зелье лечения", short: "Обычное", n: 2, f: 4, c: 2 },
+  { name: "Зелье большого лечения", short: "Большое", n: 4, f: 4, c: 4 },
+  { name: "Зелье отличного лечения", short: "Отличное", n: 8, f: 4, c: 8 },
+  { name: "Зелье превосходного лечения", short: "Превосходное", n: 10, f: 4, c: 20 },
 ];
 
 export default function HealthModal({ c, onSave, onClose }) {
@@ -125,7 +125,7 @@ export default function HealthModal({ c, onSave, onClose }) {
               {h.temp ? <span className="calc-health__temp">+{h.temp}</span> : null}
             </div>
 
-            <div className="calculator">
+            <div className="calculator hp-calc">
               <div className="calculator__row calculator__row-top">
                 <div className="calculator__main">
                   <div className="calc-input__wrapper">
@@ -140,7 +140,11 @@ export default function HealthModal({ c, onSave, onClose }) {
 
               <div className="calculator__row">
                 <div className="calculator__main">{key(7)}{key(8)}{key(9)}</div>
-                <div className="calculator__sub">
+                <div className="calculator__sub hp-potion-sub">
+                  <span className="hp-potion-label" onClick={() => usePotion(POTIONS[0])}>
+                    <b>{POTIONS[0].short}</b>
+                    <small>{POTIONS[0].n}к{POTIONS[0].f}+{POTIONS[0].c}</small>
+                  </span>
                   <button type="button" className="calc-button calc-button_sm calc-go-btn calc-go-btn_go-potion"
                     title={`${POTIONS[0].name} (${POTIONS[0].n}к${POTIONS[0].f}+${POTIONS[0].c})`}
                     onClick={() => usePotion(POTIONS[0])}><PotionIcon /></button>
@@ -149,7 +153,11 @@ export default function HealthModal({ c, onSave, onClose }) {
 
               <div className="calculator__row">
                 <div className="calculator__main">{key(4)}{key(5)}{key(6)}</div>
-                <div className="calculator__sub">
+                <div className="calculator__sub hp-potion-sub">
+                  <span className="hp-potion-label" onClick={() => usePotion(POTIONS[1])}>
+                    <b>{POTIONS[1].short}</b>
+                    <small>{POTIONS[1].n}к{POTIONS[1].f}+{POTIONS[1].c}</small>
+                  </span>
                   <button type="button" className="calc-button calc-button_sm calc-go-btn calc-go-btn_go-potion"
                     title={`${POTIONS[1].name} (${POTIONS[1].n}к${POTIONS[1].f}+${POTIONS[1].c})`}
                     onClick={() => usePotion(POTIONS[1])}><PotionIcon /></button>
@@ -158,7 +166,11 @@ export default function HealthModal({ c, onSave, onClose }) {
 
               <div className="calculator__row">
                 <div className="calculator__main">{key(1)}{key(2)}{key(3)}</div>
-                <div className="calculator__sub">
+                <div className="calculator__sub hp-potion-sub">
+                  <span className="hp-potion-label" onClick={() => usePotion(POTIONS[2])}>
+                    <b>{POTIONS[2].short}</b>
+                    <small>{POTIONS[2].n}к{POTIONS[2].f}+{POTIONS[2].c}</small>
+                  </span>
                   <button type="button" className="calc-button calc-button_sm calc-go-btn calc-go-btn_go-potion"
                     title={`${POTIONS[2].name} (${POTIONS[2].n}к${POTIONS[2].f}+${POTIONS[2].c})`}
                     onClick={() => usePotion(POTIONS[2])}><PotionIcon /></button>
@@ -173,7 +185,11 @@ export default function HealthModal({ c, onSave, onClose }) {
                   <button type="button" className={"calc-button calc-button_lg calc-go-btn " + (sign < 0 ? "calc-go-btn_go-sign is-active" : "calc-go-btn_go-sign")}
                     title="минус" onClick={() => setSign(-1)}>−</button>
                 </div>
-                <div className="calculator__sub">
+                <div className="calculator__sub hp-potion-sub">
+                  <span className="hp-potion-label" onClick={() => usePotion(POTIONS[3])}>
+                    <b>{POTIONS[3].short}</b>
+                    <small>{POTIONS[3].n}к{POTIONS[3].f}+{POTIONS[3].c}</small>
+                  </span>
                   <button type="button" className="calc-button calc-button_sm calc-go-btn calc-go-btn_go-potion"
                     title={`${POTIONS[3].name} (${POTIONS[3].n}к${POTIONS[3].f}+${POTIONS[3].c})`}
                     onClick={() => usePotion(POTIONS[3])}><FlaskIcon /></button>
