@@ -767,8 +767,9 @@ function PrepareModal({ c, onSave, onClose }) {
 
   const list = useMemo(() => {
     const qLower = q.trim().toLowerCase();
+    const lvStr = String(lv);
     return pool.filter(s => {
-      if (lv !== "all" && String(s.level) !== lv) return false;
+      if (lvStr !== "all" && String(s.level) !== lvStr) return false;
       if (qLower && !s._searchName.includes(qLower)) return false;
       return spellMatches(s, filters);
     });
@@ -811,9 +812,9 @@ function PrepareModal({ c, onSave, onClose }) {
         )}
         <div className="sp-prep-tools">
           <input className="f-input" placeholder="Поиск…" value={q} onChange={e => setQ(e.target.value)} />
-          <CustomSelect value={lv} onChange={e => setLv(e.target.value)}>
+          <CustomSelect value={String(lv)} onChange={e => setLv(String(e.target.value))}>
             <option value="all">Все уровни</option>
-            {levels.map(l => <option key={l} value={l}>{l === 0 ? "Заговоры" : l + "-й уровень"}</option>)}
+            {levels.map(l => <option key={l} value={String(l)}>{l === 0 ? "Заговоры" : l + "-й уровень"}</option>)}
           </CustomSelect>
           <CustomSelect value={(filters.classes || []).length === 1 ? filters.classes[0] : ""}
             onChange={e => setFilters({ ...filters, classes: e.target.value ? [e.target.value] : [] })}>
