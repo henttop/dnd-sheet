@@ -68,11 +68,16 @@ export function skillCustom(c, id) {
   const r = skillRaw(c, id);
   return r?.customModifier != null ? r.customModifier : null;
 }
+export function jackBonus(c) {
+  return c?.data?.jackOfAllTrades ? Math.floor(profOf(c) / 2) : 0;
+}
+
 export function skillBonus(c, id) {
   const sk = SKILLS.find(s => s[0] === id); if (!sk) return 0;
   const custom = skillCustom(c, id);
   if (custom != null) return custom;
-  return statMod(c, sk[2]) + profOf(c) * skillProf(c, id);
+  const p = skillProf(c, id);
+  return statMod(c, sk[2]) + (p > 0 ? profOf(c) * p : jackBonus(c));
 }
 export function saveProf(c, st) { return c.data.saves?.[st]?.isProf ? 1 : 0; }
 export function saveBonus(c, st) { return statMod(c, st) + profOf(c) * saveProf(c, st); }

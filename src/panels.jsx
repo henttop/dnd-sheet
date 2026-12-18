@@ -232,6 +232,16 @@ export function SettingsDrawer({ c, onSave, onClose, onOpenWizard, ui, setUi }) 
           </div>
         </div>
       </div>
+      <div style={{ marginTop: 10 }}>
+        <Toggle
+          checked={!!c.data.jackOfAllTrades}
+          label="Мастер на все руки (½ бонуса мастерства)"
+          onChange={v => { c.data.jackOfAllTrades = v; onSave(); }}
+        />
+        <div className="f-hint" style={{ marginTop: 4 }}>
+          Способность барда (2+ ур.): добавляет +{Math.floor(profOf(c) / 2)} к проверкам характеристик, инициативе и навыкам без владения.
+        </div>
+      </div>
     </Drawer>
   );
 }

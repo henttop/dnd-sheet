@@ -18,7 +18,7 @@ import { HistoryIcon } from "./RollHistoryModal.jsx";
 import ShareModal from "./ShareModal.jsx";
 import {
   SKILLS, STAT_NAMES, XP, CONDITIONS_RU, SIZES, TABS,
-  hp, profOf, coinsTotal, statMod, skillProf, skillCustom, skillBonus,
+  hp, profOf, jackBonus, coinsTotal, statMod, skillProf, skillCustom, skillBonus,
   saveProf, saveBonus, passive, docOf, setDoc, levelOf,
 } from "./helpers.js";
 import { signed, parseNum, esc, evalStat } from "./dice.js";
@@ -351,7 +351,8 @@ function HeartIcon() {
 function SubVitals({ c, onSave }) {
   const d = c.data, v = d.vitality ||= {};
   const initCustom = evalStat(v.initiative?.value, c, 0);
-  const initBonus = statMod(c, "dex") + initCustom.total;
+  const jb = jackBonus(c);
+  const initBonus = statMod(c, "dex") + initCustom.total + jb;
   const [initDraft, setInitDraft] = useState(String(v.initiative?.value ?? ""));
 
   useEffect(() => {
@@ -438,8 +439,8 @@ function StatBlock({ c, st, onSave }) {
         <span className="score"><Editable value={score} onSave={x => { d.stats[st].score = Math.max(1, +x || 10); onSave(); }} width={64} /></span>
       </div>
       <div className="stat-roll">
-        <button className="roll-btn" onClick={() => window.__rollD20(`Проверка ${STAT_NAMES[st]}`, m)}>
-          Проверка <b>{signed(m)}</b>
+        <button className="roll-btn" onClick={() => window.__rollD20(`Проверка ${STAT_NAMES[st]}`, m + jackBonus(c))}>
+          Проверка <b>{signed(m + jackBonus(c))}</b>
         </button>
         <SaveBtn c={c} st={st} onSave={onSave} />
       </div>
